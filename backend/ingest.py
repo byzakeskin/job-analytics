@@ -39,6 +39,9 @@ def save_postings(postings, source, is_open):
     postings = postings.dropna(subset=["title", "description"])
     postings = postings.assign(field=postings["title"].map(classify_title))
     postings = postings.dropna(subset=["field"])
+    postings = postings.drop_duplicates(
+        subset=["title", "company", "location", "description"]
+    )
     saved = pd.read_sql("SELECT url FROM postings WHERE url IS NOT NULL", engine)
     postings = postings[~postings["url"].isin(saved["url"])]
 
