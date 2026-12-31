@@ -23,6 +23,7 @@ class Posting(Base):
     company: Mapped[str | None]
     location: Mapped[str | None]
     experience_level: Mapped[str | None]
+    level: Mapped[str | None]
     description: Mapped[str] = mapped_column(Text)
     posted_at: Mapped[datetime | None]
 
