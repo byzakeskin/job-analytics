@@ -3,6 +3,7 @@ import pandas as pd
 from backend.clean import classify_level, classify_title
 from backend.database import engine
 from backend.locations import parse_location
+from backend.skills import extract_skills
 
 COLUMN_NAMES = {
     "title": "title",
@@ -54,3 +55,15 @@ def save_postings(postings, source, is_open):
     postings = postings.assign(source=source, is_open=is_open)
     postings.to_sql("postings", engine, if_exists="append", index=False)
     return len(postings)
+
+def save_skills():
+    postings = pd.read_sql(
+        "SELECT id AS posting_id, description FROM postings "
+        "WHERE id NOT IN (SELECT posting_id FROM posting_skills)",
+        engine,
+    )
+    postings["skill"] = postings["description"].map(extract_skills)
+
+    skills = postings[["posting_id", "skill"]].explode("skill").dropna()
+    skills.to_sql("posting_skills", engine, if_exists="append", index=False)
+    return len(skills)
