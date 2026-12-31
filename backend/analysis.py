@@ -23,6 +23,7 @@ def load_postings(**filters):
         Posting.field,
         Posting.company,
         Posting.city,
+        Posting.state,
         Posting.country,
         Posting.level,
         Posting.min_salary,
@@ -103,3 +104,19 @@ def level_summary(postings):
     counts = ["total", "salary_count"]
     summary[counts] = summary[counts].fillna(0).astype(int)
     return summary.reset_index()
+
+def location_summary(postings, by="city"):
+    columns = ["city", "state", "country"] if by == "city" else ["state", "country"]
+    known = postings.dropna(subset=[by])
+
+    summary = known.groupby(columns, dropna=False).size().reset_index(name="total")
+    summary["share"] = (summary["total"] / len(known) * 100).round(1)
+    return summary.sort_values("total", ascending=False, ignore_index=True)
+
+
+def company_summary(postings):
+    summary = postings.groupby("company").agg(
+        total=("id", "count"),
+        unique_titles=("title", "nunique"),
+    )
+    return summary.sort_values("total", ascending=False).reset_index()
