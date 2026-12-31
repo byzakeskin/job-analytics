@@ -21,3 +21,27 @@ def classify_title(title):
         if re.search(pattern, title, re.IGNORECASE):
             return field
     return None
+
+
+MID_TITLE = r"\bmid\b"
+SENIOR_TITLE = r"\b(senior|sr|lead|principal|staff|director|head|vp|chief)\b"
+JUNIOR_TITLE = r"\b(junior|jr|intern|internship|entry.?level|graduate|trainee)\b"
+
+LEVELS = {
+    "Internship": "Junior",
+    "Entry level": "Junior",
+    "Associate": "Mid",
+    "Mid-Senior level": "Mid",
+    "Director": "Senior",
+    "Executive": "Senior",
+}
+
+
+def classify_level(title, experience_level):
+    if re.search(JUNIOR_TITLE, title, re.IGNORECASE):
+        return "Junior"
+    if re.search(SENIOR_TITLE, title, re.IGNORECASE):
+        return "Senior"
+    if re.search(MID_TITLE, title, re.IGNORECASE):
+        return "Mid"
+    return LEVELS.get(experience_level)
