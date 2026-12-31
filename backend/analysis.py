@@ -1,3 +1,6 @@
+from collections import Counter
+from itertools import combinations
+
 import pandas as pd
 from sqlalchemy import select
 
@@ -31,3 +34,35 @@ def skill_demand(postings):
     demand = skills["skill"].value_counts().reset_index(name="total")
     demand["share"] = (demand["total"] / len(postings) * 100).round(1)
     return demand
+
+
+def skill_rules(postings, size=2, min_support=1):
+    skills = pd.read_sql(select(PostingSkill), engine)
+    skills = skills[skills["posting_id"].isin(postings["id"])]
+
+    counts = Counter()
+    for _, group in skills.groupby("posting_id")["skill"]:
+        for length in range(1, size + 1):
+            counts.update(combinations(sorted(group), length))
+
+    rules = []
+    for items, total in counts.items():
+        support = total / len(postings) * 100
+        if len(items) != size or support < min_support:
+            continue
+
+        for target in items:
+            given = tuple(item for item in items if item != target)
+            confidence = total / counts[given] * 100
+            target_share = counts[(target,)] / len(postings) * 100
+            rules.append(
+                {
+                    "given": " + ".join(given),
+                    "target": target,
+                    "total": total,
+                    "support": round(support, 1),
+                    "confidence": round(confidence, 1),
+                    "lift": round(confidence / target_share, 2),
+                }
+            )
+    return pd.DataFrame(rules)
