@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import pandas as pd
-
+from backend.clean import classify_title
 from backend.database import engine
 
 COLUMN_NAMES = {
@@ -37,7 +37,8 @@ def read_postings(path, nrows=None):
 
 def save_postings(postings, source, is_open):
     postings = postings.dropna(subset=["title", "description"])
-
+    postings = postings.assign(field=postings["title"].map(classify_title))
+    postings = postings.dropna(subset=["field"])
     saved = pd.read_sql("SELECT url FROM postings WHERE url IS NOT NULL", engine)
     postings = postings[~postings["url"].isin(saved["url"])]
 
