@@ -2,6 +2,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from backend.database import engine
+
 COLUMN_NAMES = {
     "title": "title",
     "company_name": "company",
@@ -28,4 +30,17 @@ def read_postings(path, nrows=None):
     else:
         raise ValueError(f"Unsupported file type: {path.suffix}")
 
-    return postings[list(COLUMN_NAMES)].rename(columns=COLUMN_NAMES)
+    postings = postings[list(COLUMN_NAMES)].rename(columns=COLUMN_NAMES)
+    postings["posted_at"] = pd.to_datetime(postings["posted_at"], unit="ms")
+    return postings
+
+
+def save_postings(postings, source, is_open):
+    postings = postings.dropna(subset=["title", "description"])
+
+    saved = pd.read_sql("SELECT url FROM postings WHERE url IS NOT NULL", engine)
+    postings = postings[~postings["url"].isin(saved["url"])]
+
+    postings = postings.assign(source=source, is_open=is_open)
+    postings.to_sql("postings", engine, if_exists="append", index=False)
+    return len(postings)
