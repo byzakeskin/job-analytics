@@ -1,7 +1,48 @@
-from flask import Flask
+from flask import Flask, Response, request
 
-app=Flask(__name__)
+from backend.analysis import (
+    company_summary,
+    level_summary,
+    load_postings,
+    location_summary,
+    skill_demand,
+)
 
-@app.route('/')
+FILTERS = ["source", "field", "level", "city", "state", "country", "company"]
+
+app = Flask(__name__)
+
+
+def filtered_postings():
+    filters = {name: request.args[name] for name in FILTERS if request.args.get(name)}
+    return load_postings(**filters)
+
+
+def json_response(table):
+    return Response(table.to_json(orient="records"), mimetype="application/json")
+
+
+@app.route("/")
 def index():
     return "<h1>JobAnalytics</h1>"
+
+
+@app.route("/api/skills")
+def skills():
+    return json_response(skill_demand(filtered_postings()))
+
+
+@app.route("/api/levels")
+def levels():
+    return json_response(level_summary(filtered_postings()))
+
+
+@app.route("/api/locations")
+def locations():
+    by = "state" if request.args.get("by") == "state" else "city"
+    return json_response(location_summary(filtered_postings(), by=by))
+
+
+@app.route("/api/companies")
+def companies():
+    return json_response(company_summary(filtered_postings()))
