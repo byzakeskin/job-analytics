@@ -58,7 +58,7 @@ SKILL_PATTERNS = {
     "Terraform": r"terraform",
     "Ansible": r"ansible",
     "Jenkins": r"jenkins",
-    "Git": r"git",
+    "Git": r"git(?!lab)",
     "Linux": r"linux",
     # Mobile
     "Android": r"android",
