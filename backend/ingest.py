@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import pandas as pd
-from backend.clean import classify_title
+from backend.clean import classify_level, classify_title
 from backend.database import engine
 
 COLUMN_NAMES = {
@@ -37,6 +37,10 @@ def read_postings(path, nrows=None):
 
 def save_postings(postings, source, is_open):
     postings = postings.dropna(subset=["title", "description"])
+    postings["level"] = [
+        classify_level(title, label)
+        for title, label in zip(postings["title"], postings["experience_level"])
+    ]
     postings = postings.assign(field=postings["title"].map(classify_title))
     postings = postings.dropna(subset=["field"])
     postings = postings.drop_duplicates(
