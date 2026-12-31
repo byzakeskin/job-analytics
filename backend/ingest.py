@@ -50,8 +50,9 @@ def save_postings(postings, source, is_open):
     saved = pd.read_sql("SELECT url FROM postings WHERE url IS NOT NULL", engine)
     postings = postings[~postings["url"].isin(saved["url"])]
     places = [parse_location(location) for location in postings["location"]]
-    postings["city"] = [city for city, state in places]
-    postings["state"] = [state for city, state in places]
+    postings["city"] = [city for city, state, country in places]
+    postings["state"] = [state for city, state, country in places]
+    postings["country"] = [country for city, state, country in places]
     postings = postings.assign(source=source, is_open=is_open)
     postings.to_sql("postings", engine, if_exists="append", index=False)
     return len(postings)

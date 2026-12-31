@@ -24,6 +24,7 @@ class Posting(Base):
     location: Mapped[str | None]
     city: Mapped[str | None]
     state: Mapped[str | None]
+    country: Mapped[str | None]
     experience_level: Mapped[str | None]
     level: Mapped[str | None]
     description: Mapped[str] = mapped_column(Text)

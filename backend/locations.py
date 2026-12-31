@@ -31,17 +31,42 @@ METRO_AREAS = {
     "Cincinnati": ("Cincinnati", "OH"),
 }
 
+TURKISH_CITIES = [
+    "Istanbul", "Ankara", "Izmir", "Kocaeli", "Bursa", "Antalya",
+    "Eskisehir", "Konya", "Adana", "Gaziantep", "Kayseri", "Sakarya",
+]
+
+TURKISH_LETTERS = str.maketrans("İıŞşĞğÜüÖöÇç", "IiSsGgUuOoCc")
+
+
+def parse_turkish_location(location):
+    location = location.translate(TURKISH_LETTERS)
+
+    for city in TURKISH_CITIES:
+        if re.search(rf"\b{city}\b", location, re.IGNORECASE):
+            return city, None, "Turkey"
+    if re.search(r"\b(turkey|turkiye)\b", location, re.IGNORECASE):
+        return None, None, "Turkey"
+    return None
+
+
 def parse_location(location):
+    turkish = parse_turkish_location(location)
+    if turkish:
+        return turkish
+    if location == "United States":
+        return None, None, "United States"
+
     location = location.removesuffix(", United States")
     location = location.removesuffix(" Metropolitan Area")
 
     if location in METRO_AREAS:
-        return METRO_AREAS[location]
+        return *METRO_AREAS[location], "United States"
     if location in STATES:
-        return None, STATES[location]
+        return None, STATES[location], "United States"
 
     city, _, state = location.rpartition(", ")
     state = STATES.get(state, state)
-    if city and re.fullmatch("[A-Z]{2}", state):
-        return city, state
-    return None, None
+    if city and state in STATES.values():
+        return city, state, "United States"
+    return None, None, None
