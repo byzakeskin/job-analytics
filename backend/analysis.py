@@ -6,6 +6,15 @@ from sqlalchemy import select
 
 from backend.database import Posting, PostingSkill, engine
 
+LEVEL_ORDER = ["Junior", "Mid", "Senior", "Unknown"]
+
+YEARLY_FACTORS = {
+    "YEARLY": 1,
+    "MONTHLY": 12,
+    "BIWEEKLY": 26,
+    "WEEKLY": 52,
+    "HOURLY": 2080,
+}
 
 def load_postings(**filters):
     query = select(
@@ -66,3 +75,31 @@ def skill_rules(postings, size=2, min_support=1):
                 }
             )
     return pd.DataFrame(rules)
+
+def yearly_salary(postings):
+    columns = ["min_salary", "med_salary", "max_salary"]
+    salaries = postings[columns].astype(float)
+
+    salary = salaries[["min_salary", "max_salary"]].mean(axis=1)
+    salary = salary.fillna(salaries["med_salary"])
+    salary = salary * postings["pay_period"].map(YEARLY_FACTORS).astype(float)
+
+    valid = (postings["currency"] == "USD") & salary.between(20_000, 500_000)
+    return salary.where(valid)
+
+
+def level_summary(postings):
+    postings = postings.assign(
+        level=postings["level"].fillna("Unknown"),
+        salary=yearly_salary(postings),
+    )
+    summary = postings.groupby("level").agg(
+        total=("id", "count"),
+        salary_count=("salary", "count"),
+        mean_salary=("salary", "mean"),
+        median_salary=("salary", "median"),
+    )
+    summary = summary.reindex(LEVEL_ORDER).round(0)
+    counts = ["total", "salary_count"]
+    summary[counts] = summary[counts].fillna(0).astype(int)
+    return summary.reset_index()
