@@ -1,8 +1,8 @@
 from pathlib import Path
-
 import pandas as pd
 from backend.clean import classify_level, classify_title
 from backend.database import engine
+from backend.locations import parse_location
 
 COLUMN_NAMES = {
     "title": "title",
@@ -40,7 +40,7 @@ def save_postings(postings, source, is_open):
     postings["level"] = [
         classify_level(title, label)
         for title, label in zip(postings["title"], postings["experience_level"])
-    ]
+    ]    
     postings = postings.assign(field=postings["title"].map(classify_title))
     postings = postings.dropna(subset=["field"])
     postings = postings.drop_duplicates(
@@ -48,7 +48,9 @@ def save_postings(postings, source, is_open):
     )
     saved = pd.read_sql("SELECT url FROM postings WHERE url IS NOT NULL", engine)
     postings = postings[~postings["url"].isin(saved["url"])]
-
+    places = [parse_location(location) for location in postings["location"]]
+    postings["city"] = [city for city, state in places]
+    postings["state"] = [state for city, state in places]
     postings = postings.assign(source=source, is_open=is_open)
     postings.to_sql("postings", engine, if_exists="append", index=False)
     return len(postings)
