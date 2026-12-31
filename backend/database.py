@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Text, create_engine
+from sqlalchemy import ForeignKey, Text, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 engine = create_engine("sqlite:///data/jobs.db")
@@ -35,6 +35,12 @@ class Posting(Base):
     pay_period: Mapped[str | None]
     currency: Mapped[str | None]
 
+class PostingSkill(Base):
+    __tablename__ = "posting_skills"
 
+    posting_id: Mapped[int] = mapped_column(ForeignKey("postings.id"), primary_key=True)
+    skill: Mapped[str] = mapped_column(primary_key=True)
+
+    
 def create_tables():
     Base.metadata.create_all(engine)
