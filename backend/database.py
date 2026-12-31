@@ -19,6 +19,7 @@ class Posting(Base):
     is_open: Mapped[bool]
 
     title: Mapped[str]
+    field: Mapped[str]
     company: Mapped[str | None]
     location: Mapped[str | None]
     experience_level: Mapped[str | None]
