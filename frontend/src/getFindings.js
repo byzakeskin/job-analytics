@@ -18,6 +18,20 @@ function salaryFinding(levels) {
   )
 }
 
+export function getHeadline({ skills, levels, filters }) {
+  if (skills.length === 0) {
+    return null
+  }
+
+  const total = levels.reduce((sum, item) => sum + item.total, 0)
+  const group = [filters.level, filters.field || 'software'].filter(Boolean).join(' ')
+  const [top] = skills
+  return {
+    text: `${top.skill} is requested in ${top.share}% of ${group} postings.`,
+    note: `Based on ${number(total)} postings`,
+  }
+}
+
 export function getFindings({ skills, levels, locations, companies }) {
   const total = levels.reduce((sum, item) => sum + item.total, 0)
   if (total === 0) {
@@ -31,8 +45,7 @@ export function getFindings({ skills, levels, locations, companies }) {
   if (skills.length > 1) {
     const [first, second] = skills
     findings.push(
-      `${first.skill} is the most requested skill: ${first.share}% of these postings ask for it. ` +
-        `${second.skill} follows with ${second.share}%.`,
+      `${first.skill} is the most requested skill. ${second.skill} follows with ${second.share}%.`,
     )
   }
   findings.push(salaryFinding(levels))

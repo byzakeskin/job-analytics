@@ -1,7 +1,7 @@
-import { getFindings } from './getFindings.js'
+import { getFindings, getHeadline } from './getFindings.js'
 import useApi from './useApi.js'
 
-function Findings({ query }) {
+function Findings({ query, filters }) {
   const skills = useApi(`/api/skills?${query}`)
   const levels = useApi(`/api/levels?${query}`)
   const locations = useApi(`/api/locations?${query}`)
@@ -12,7 +12,11 @@ function Findings({ query }) {
     return null
   }
 
-  const findings = results.some((result) => result.isLoading)
+  const isLoading = results.some((result) => result.isLoading)
+  const headline = isLoading
+    ? { text: 'Updating...' }
+    : getHeadline({ skills: skills.data, levels: levels.data, filters })
+  const findings = isLoading
     ? ['Updating...']
     : getFindings({
         skills: skills.data,
@@ -22,14 +26,22 @@ function Findings({ query }) {
       })
 
   return (
-    <section className="card findings">
-      <h2>Key findings</h2>
-      <ul>
-        {findings.map((finding) => (
-          <li key={finding}>{finding}</li>
-        ))}
-      </ul>
-    </section>
+    <>
+      {headline && (
+        <section className="headline">
+          <h2>{headline.text}</h2>
+          <p>{headline.note}</p>
+        </section>
+      )}
+      <section className="card findings">
+        <h2>Key findings</h2>
+        <ul>
+          {findings.map((finding) => (
+            <li key={finding}>{finding}</li>
+          ))}
+        </ul>
+      </section>
+    </>
   )
 }
 
