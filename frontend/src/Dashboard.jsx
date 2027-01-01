@@ -1,20 +1,16 @@
 import AboutData from './AboutData.jsx'
 import BarChart from './BarChart.jsx'
 import { CHARTS } from './charts.js'
+import { DATASETS } from './datasets.js'
 import Findings from './Findings.jsx'
 import PieChart from './PieChart.jsx'
 import RelatedSkills from './RelatedSkills.jsx'
 import SkillRings from './SkillRings.jsx'
 
-const DATASETS = {
-  linkedin: { source: 'linkedin' },
-  open: { is_open: 'true' },
-  upload: { source: 'upload' },
-}
-
 function Dashboard({ filters }) {
-  const { dataset, ...others } = filters
-  const query = new URLSearchParams({ ...DATASETS[dataset], ...others })
+  const { dataset, city: place, ...others } = filters
+  const [city, state = ''] = place.split(', ')
+  const query = new URLSearchParams({ ...DATASETS[dataset], ...others, city, state })
 
   return (
     <>
