@@ -37,14 +37,14 @@ h2 {
   margin-bottom: 24px;
 }
 
-.filters label {
+.filters label, .skill-select {
   display: grid;
   gap: 4px;
   font-size: 14px;
   text-transform: capitalize;
 }
 
-.filters select {
+.filters select, .skill-select select {
   min-width: 160px;
   padding: 8px;
   border: 1px solid #c9ccd1;
@@ -59,7 +59,7 @@ h2 {
   gap: 24px;
 }
 
-.charts .card:first-child {
+.charts .card:first-child, .charts .card:last-child {
   grid-column: 1 / -1;
 }
 
@@ -67,4 +67,9 @@ h2 {
   .charts {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.skill-select {
+  width: fit-content;
+  margin-bottom: 12px;
 }

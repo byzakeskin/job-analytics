@@ -5,7 +5,7 @@ import useApi from './useApi.js'
 
 const ROW_HEIGHT = 28
 
-function BarChart({ title, url, toRows, format }) {
+function BarChart({ title, url, toRows, format, children }) {
   const chartRef = useRef(null)
   const { data, error } = useApi(url)
 
@@ -52,6 +52,7 @@ function BarChart({ title, url, toRows, format }) {
   return (
     <section className="card">
       <h2>{title}</h2>
+      {children}
       {error && <p>{error}</p>}
       {isEmpty && <p>No data for these filters.</p>}
       {!isEmpty && <div ref={chartRef} />}
