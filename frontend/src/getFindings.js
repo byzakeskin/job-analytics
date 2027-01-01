@@ -25,14 +25,16 @@ export function getHeadline({ skills, levels, filters }) {
 
   const total = levels.reduce((sum, item) => sum + item.total, 0)
   const group = [filters.level, filters.field || 'software'].filter(Boolean).join(' ')
+  const place = filters.city ? ` in ${filters.city}` : ''
+  const condition = filters.technology ? ` that ask for ${filters.technology}` : ''
   const [top] = skills
   return {
-    text: `${top.skill} is requested in ${top.share}% of ${group} postings.`,
+    text: `${top.skill} is requested in ${top.share}% of ${group} postings${place}${condition}.`,
     note: `Based on ${number(total)} postings`,
   }
 }
 
-export function getFindings({ skills, levels, locations, companies }) {
+export function getFindings({ skills, levels, locations, companies, filters }) {
   const total = levels.reduce((sum, item) => sum + item.total, 0)
   if (total === 0) {
     return ['No postings match these filters.']
@@ -44,12 +46,13 @@ export function getFindings({ skills, levels, locations, companies }) {
   }
   if (skills.length > 1) {
     const [first, second] = skills
+    const condition = filters.technology ? ` alongside ${filters.technology}` : ''
     findings.push(
-      `${first.skill} is the most requested skill. ${second.skill} follows with ${second.share}%.`,
+      `${first.skill} is the most requested skill${condition}. ${second.skill} follows with ${second.share}%.`,
     )
   }
   findings.push(salaryFinding(levels))
-  if (locations.length > 0) {
+  if (locations.length > 0 && !filters.city) {
     const [top] = locations
     findings.push(
       `${top.city} has the most postings: ${top.share}% of those with a known city.`,
