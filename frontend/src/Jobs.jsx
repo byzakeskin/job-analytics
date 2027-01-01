@@ -2,6 +2,17 @@ import { useState } from 'react'
 
 import useApi from './useApi.js'
 
+function SkillTag({ name, phrase }) {
+  const isDifferent = phrase && phrase.toLowerCase() !== name.toLowerCase()
+
+  return (
+    <span>
+      {name}
+      {isDifferent && <small> “{phrase}”</small>}
+    </span>
+  )
+}
+
 function Jobs() {
   const [search, setSearch] = useState({ title: '', location: '', skill: '', level: '' })
   const { data: skills } = useApi('/api/skills?is_open=true')
@@ -66,7 +77,7 @@ function Jobs() {
             </p>
             <div className="tags">
               {job.skills.map((skill) => (
-                <span key={skill}>{skill}</span>
+                <SkillTag key={skill.name} {...skill} />
               ))}
             </div>
           </li>

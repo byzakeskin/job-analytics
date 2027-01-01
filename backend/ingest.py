@@ -64,9 +64,12 @@ def save_skills():
         "WHERE id NOT IN (SELECT posting_id FROM posting_skills)",
         engine,
     )
-    postings["skill"] = postings["description"].map(extract_skills)
-
-    skills = postings[["posting_id", "skill"]].explode("skill").dropna()
+    rows = [
+        (posting_id, skill, phrase)
+        for posting_id, description in zip(postings["posting_id"], postings["description"])
+        for skill, phrase in extract_skills(description).items()
+    ]
+    skills = pd.DataFrame(rows, columns=["posting_id", "skill", "phrase"])
     skills.to_sql("posting_skills", engine, if_exists="append", index=False)
     return len(skills)
 
