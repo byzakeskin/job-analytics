@@ -29,3 +29,26 @@ h2 {
   border-radius: 12px;
   background: #ffffff;
 }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.filters label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.filters select {
+  min-width: 160px;
+  padding: 8px;
+  border: 1px solid #c9ccd1;
+  border-radius: 8px;
+  background: #ffffff;
+  font: inherit;
+}
