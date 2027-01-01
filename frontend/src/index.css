@@ -93,6 +93,61 @@ h2 {
   }
 }
 
+.combinations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.combinations h3 {
+  margin: 0 0 12px;
+  color: #ad4169;
+  font-size: 14px;
+}
+
+.combinations ol {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.combinations li {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.combinations span {
+  color: #666666;
+}
+
+.matrix {
+  overflow-x: auto;
+}
+
+.matrix table {
+  width: 100%;
+  border-spacing: 4px;
+  font-size: 13px;
+}
+
+.matrix th {
+  font-weight: 400;
+}
+
+.matrix th[scope='row'] {
+  text-align: right;
+}
+
+.matrix tbody td {
+  height: 36px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-align: center;
+}
+
 .skill-select {
   width: fit-content;
   margin-bottom: 12px;
