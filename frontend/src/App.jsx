@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import BarChart from './BarChart.jsx'
 
 function App() {
   const [skills, setSkills] = useState([])
@@ -16,17 +17,21 @@ function App() {
       .catch((error) => setError(error.message))
   }, [])
 
+  const topSkills = skills.slice(0, 15)
+
   return (
     <main>
       <h1>JobAnalytics</h1>
       {error && <p>{error}</p>}
-      <ol>
-        {skills.slice(0, 10).map((item) => (
-          <li key={item.skill}>
-            {item.skill}: {item.share}% ({item.total} postings)
-          </li>
-        ))}
-      </ol>
+      {topSkills.length > 0 && (
+        <BarChart
+          title="Most requested skills (% of postings)"
+          labels={topSkills.map((item) => item.skill)}
+          values={topSkills.map((item) => item.share)}
+          hoverTexts={topSkills.map((item) => `${item.skill}: ${item.total} postings`)}
+          suffix="%"
+        />
+      )}
     </main>
   )
 }
