@@ -1,0 +1,65 @@
+const percent = (value) => `${value}%`
+const count = (value) => value.toLocaleString('en-US')
+const dollars = (value) => `$${value.toLocaleString('en-US')}`
+
+export const CHARTS = [
+  {
+    title: 'Most requested skills (% of postings)',
+    path: '/api/skills',
+    format: percent,
+    toRows: (data) =>
+      data.slice(0, 15).map((item) => ({
+        label: item.skill,
+        value: item.share,
+        hover: `${item.skill}: ${item.total} postings`,
+      })),
+  },
+  {
+    title: 'Postings by level',
+    path: '/api/levels',
+    format: count,
+    toRows: (data) =>
+      data
+        .filter((item) => item.total > 0)
+        .map((item) => ({
+          label: item.level,
+          value: item.total,
+          hover: `${item.level}: ${item.total} postings`,
+        })),
+  },
+  {
+    title: 'Median yearly salary by level',
+    path: '/api/levels',
+    format: dollars,
+    toRows: (data) =>
+      data
+        .filter((item) => item.salary_count > 0)
+        .map((item) => ({
+          label: item.level,
+          value: item.median_salary,
+          hover: `Based on ${item.salary_count} postings with a salary`,
+        })),
+  },
+  {
+    title: 'Top cities',
+    path: '/api/locations',
+    format: count,
+    toRows: (data) =>
+      data.slice(0, 10).map((item) => ({
+        label: `${item.city}, ${item.state ?? item.country}`,
+        value: item.total,
+        hover: `${item.share}% of postings with a known city`,
+      })),
+  },
+  {
+    title: 'Top companies',
+    path: '/api/companies',
+    format: count,
+    toRows: (data) =>
+      data.slice(0, 10).map((item) => ({
+        label: item.company,
+        value: item.total,
+        hover: `${item.total} postings, ${item.unique_titles} unique titles`,
+      })),
+  },
+]
