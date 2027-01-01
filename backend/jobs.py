@@ -39,22 +39,23 @@ def search_jobs(title="", location="", skill="", field="", level=""):
         query = query.where(Posting.level == level)
 
     open_skills = (
-        select(PostingSkill.posting_id, PostingSkill.skill)
+        select(PostingSkill.posting_id, PostingSkill.skill, PostingSkill.phrase)
         .join(Posting, Posting.id == PostingSkill.posting_id)
         .where(Posting.is_open)
+        .order_by(PostingSkill.skill)
     )
 
     with engine.connect() as connection:
         rows = connection.execute(query).mappings().all()
         skills = defaultdict(list)
-        for posting_id, name in connection.execute(open_skills):
-            skills[posting_id].append(name)
+        for posting_id, name, phrase in connection.execute(open_skills):
+            skills[posting_id].append({"name": name, "phrase": phrase})
 
     return [
         {
             **row,
             "posted_at": row["posted_at"].date().isoformat() if row["posted_at"] else None,
-            "skills": sorted(skills[row["id"]]),
+            "skills": skills[row["id"]],
         }
         for row in rows
     ]

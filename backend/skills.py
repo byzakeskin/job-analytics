@@ -88,7 +88,7 @@ PHRASE_PATTERNS = {
 }
 
 COMPILED_PHRASES = {
-    skill: re.compile(pattern, re.IGNORECASE)
+    skill: re.compile(rf"(?:{pattern})\w*", re.IGNORECASE)
     for skill, pattern in PHRASE_PATTERNS.items()
 }
 
@@ -98,13 +98,17 @@ OTHER_DASHBOARD_TOOLS = re.compile(
 
 
 def extract_skills(text):
-    skills = [
-        skill for skill, pattern in COMPILED_PATTERNS.items() if pattern.search(text)
-    ]
+    """Return each skill with the phrase that matched it in the text."""
+    skills = {}
+    for skill, pattern in COMPILED_PATTERNS.items():
+        if match := pattern.search(text):
+            skills[skill] = match.group()
+
     for skill, pattern in COMPILED_PHRASES.items():
-        if skill in skills or not pattern.search(text):
+        match = pattern.search(text)
+        if skill in skills or not match:
             continue
         if skill == "Power BI" and OTHER_DASHBOARD_TOOLS.search(text):
             continue
-        skills.append(skill)
+        skills[skill] = " ".join(match.group().split())
     return skills
