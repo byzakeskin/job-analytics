@@ -77,6 +77,14 @@ def skill_rules(postings, size=2, min_support=1):
             )
     return pd.DataFrame(rules)
 
+def related_skills(postings, skill):
+    rules = skill_rules(postings)
+    if rules.empty:
+        return rules
+
+    related = rules[rules["given"] == skill]
+    return related.sort_values("confidence", ascending=False, ignore_index=True)
+
 def yearly_salary(postings):
     columns = ["min_salary", "med_salary", "max_salary"]
     salaries = postings[columns].astype(float)
