@@ -1,32 +1,48 @@
 import { useEffect, useState } from 'react'
 
-function useApi(url) {
-  const [data, setData] = useState(null)
-  const [error, setError] = useState(null)
-  const [loadedUrl, setLoadedUrl] = useState(null)
+const requests = new Map()
 
-  useEffect(() => {
-    const controller = new AbortController()
-
-    fetch(url, { signal: controller.signal })
+// Components that need the same data at the same time share one request.
+function getJson(url) {
+  if (!requests.has(url)) {
+    const request = fetch(url)
       .then((response) => {
         if (!response.ok) {
           throw new Error(`Request failed: ${response.status}`)
         }
         return response.json()
       })
+      .finally(() => requests.delete(url))
+    requests.set(url, request)
+  }
+  return requests.get(url)
+}
+
+function useApi(url) {
+  const [data, setData] = useState(null)
+  const [error, setError] = useState(null)
+  const [loadedUrl, setLoadedUrl] = useState(null)
+
+  useEffect(() => {
+    let isCurrent = true
+
+    getJson(url)
       .then((result) => {
-        setData(result)
-        setError(null)
-        setLoadedUrl(url)
+        if (isCurrent) {
+          setData(result)
+          setError(null)
+          setLoadedUrl(url)
+        }
       })
       .catch((error) => {
-        if (error.name !== 'AbortError') {
+        if (isCurrent) {
           setError(error.message)
         }
       })
 
-    return () => controller.abort()
+    return () => {
+      isCurrent = false
+    }
   }, [url])
 
   return { data, error, isLoading: loadedUrl !== url }
