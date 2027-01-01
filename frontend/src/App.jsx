@@ -36,7 +36,6 @@ function App() {
         {page === 'Dashboard' && <Filters filters={filters} onChange={setFilters} />}
         <footer>
           <b>Beyza Nur Keskin</b>
-          <span>250763505</span>
           <span>İleri Programlama</span>
           <span>Doç. Dr. Celal Onur Gökçe</span>
           <span>Afyon Kocatepe Üniversitesi</span>
