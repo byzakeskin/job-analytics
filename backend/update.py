@@ -1,3 +1,6 @@
+import sys
+from datetime import datetime
+
 import requests
 from sqlalchemy import update
 
@@ -50,4 +53,9 @@ def update_open_jobs():
 
 
 if __name__ == "__main__":
+    # The daily task runs without a window, so its output goes to a file.
+    if "--log" in sys.argv:
+        sys.stdout = sys.stderr = open("data/update.log", "w", encoding="utf-8", buffering=1)
+
+    print(f"Update started at {datetime.now():%Y-%m-%d %H:%M}")
     update_open_jobs()
