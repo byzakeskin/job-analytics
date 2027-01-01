@@ -8,6 +8,7 @@ import RelatedSkills from './RelatedSkills.jsx'
 const DATASETS = {
   linkedin: { source: 'linkedin' },
   open: { is_open: 'true' },
+  upload: { source: 'upload' },
 }
 
 function Dashboard() {

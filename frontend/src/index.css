@@ -81,7 +81,7 @@ h2 {
   margin-bottom: 24px;
 }
 
-.tabs button {
+.tabs button, .upload button {
   padding: 8px 16px;
   border: 1px solid #c9ccd1;
   border-radius: 8px;
@@ -124,4 +124,17 @@ h2 {
   border-radius: 6px;
   background: #eef1f5;
   font-size: 13px;
+}
+
+.upload form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.upload button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }

@@ -2,10 +2,12 @@ import { useState } from 'react'
 
 import Dashboard from './Dashboard.jsx'
 import Jobs from './Jobs.jsx'
+import Upload from './Upload.jsx'
 
 const PAGES = {
   Dashboard: Dashboard,
   'Open jobs': Jobs,
+  'Upload file': Upload,
 }
 
 function App() {

@@ -2,6 +2,7 @@ const FILTER_OPTIONS = {
   dataset: [
     { value: 'linkedin', label: 'LinkedIn 2024' },
     { value: 'open', label: 'Open jobs' },
+    { value: 'upload', label: 'Uploaded file' },
   ],
   field: [
     { value: '', label: 'All fields' },
