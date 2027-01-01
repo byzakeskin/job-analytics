@@ -16,7 +16,9 @@ function App() {
 
   return (
     <main>
-      <h1>JobAnalytics</h1>
+            <h1>
+        Job<span>Analytics</span>
+      </h1>
       <nav className="tabs">
         {Object.keys(PAGES).map((name) => (
           <button
