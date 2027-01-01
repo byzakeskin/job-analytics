@@ -1,8 +1,8 @@
 import { useState } from 'react'
-
 import BarChart from './BarChart.jsx'
 import { CHARTS } from './charts.js'
 import Filters from './Filters.jsx'
+import RelatedSkills from './RelatedSkills.jsx'
 
 const DATASETS = {
   linkedin: { source: 'linkedin' },
@@ -29,9 +29,11 @@ function App() {
             format={chart.format}
           />
         ))}
+        <RelatedSkills query={query} />
       </div>
     </main>
   )
 }
 
 export default App
+

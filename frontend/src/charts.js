@@ -1,4 +1,4 @@
-const percent = (value) => `${value}%`
+export const percent = (value) => `${value}%`
 const count = (value) => value.toLocaleString('en-US')
 const dollars = (value) => `$${value.toLocaleString('en-US')}`
 
