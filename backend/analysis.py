@@ -16,6 +16,7 @@ YEARLY_FACTORS = {
     "HOURLY": 2080,
 }
 
+
 def load_postings(technology=None, **filters):
     query = select(
         Posting.id,
@@ -79,6 +80,7 @@ def skill_rules(postings, size=2, min_support=1):
                 }
             )
     return pd.DataFrame(rules)
+
 
 def related_skills(postings, skill):
     rules = skill_rules(postings)
@@ -147,6 +149,7 @@ def level_summary(postings):
     counts = ["total", "salary_count"]
     summary[counts] = summary[counts].fillna(0).astype(int)
     return summary.reset_index()
+
 
 def location_summary(postings, by="city"):
     columns = ["city", "state", "country"] if by == "city" else ["state", "country"]

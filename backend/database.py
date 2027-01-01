@@ -36,6 +36,7 @@ class Posting(Base):
     pay_period: Mapped[str | None]
     currency: Mapped[str | None]
 
+
 class PostingSkill(Base):
     __tablename__ = "posting_skills"
 
@@ -43,6 +44,6 @@ class PostingSkill(Base):
     skill: Mapped[str] = mapped_column(primary_key=True)
     phrase: Mapped[str | None]
 
-    
+
 def create_tables():
     Base.metadata.create_all(engine)

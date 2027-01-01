@@ -71,14 +71,17 @@ h2 {
   margin-bottom: 24px;
 }
 
-.filters label, .skill-select {
+.filters label,
+.skill-select {
   display: grid;
   gap: 4px;
   font-size: 14px;
   text-transform: capitalize;
 }
 
-.filters input, .filters select, .skill-select select {
+.filters input,
+.filters select,
+.skill-select select {
   min-width: 160px;
   padding: 8px;
   border: 1px solid var(--blue);
@@ -93,7 +96,8 @@ h2 {
   gap: 24px;
 }
 
-.charts .card:first-child, .charts .card:last-child {
+.charts .card:first-child,
+.charts .card:last-child {
   grid-column: 1 / -1;
 }
 
@@ -161,7 +165,8 @@ h2 {
   font-size: 14px;
 }
 
-.salaries th, .salaries td {
+.salaries th,
+.salaries td {
   padding: 6px 4px;
   border-bottom: 1px solid var(--blue);
   text-align: right;
@@ -175,7 +180,6 @@ h2 {
   width: fit-content;
   margin-bottom: 12px;
 }
-
 
 .glass {
   border: 1px solid var(--cream);
@@ -192,7 +196,8 @@ h2 {
   border-radius: 999px;
 }
 
-.tabs button, .upload button {
+.tabs button,
+.upload button {
   padding: 8px 16px;
   border: 1px solid var(--blue);
   border-radius: 8px;
@@ -298,7 +303,8 @@ footer {
   margin-top: 24px;
 }
 
-.findings ul, .about ul {
+.findings ul,
+.about ul {
   display: grid;
   gap: 8px;
   margin: 0;
@@ -423,7 +429,8 @@ footer {
   text-transform: capitalize;
 }
 
-.sidebar input, .sidebar select {
+.sidebar input,
+.sidebar select {
   box-sizing: border-box;
   width: 100%;
   padding: 8px 12px;
@@ -450,7 +457,8 @@ footer {
   scrollbar-width: thin;
 }
 
-.sidebar button[aria-pressed='true'], .sidebar select.active {
+.sidebar button[aria-pressed='true'],
+.sidebar select.active {
   border-color: var(--red);
   background: var(--red);
   color: var(--cream);
