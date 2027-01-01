@@ -1,7 +1,7 @@
 :root {
   font-family: system-ui, 'Segoe UI', sans-serif;
   color: #191919;
-  background: #f5f6f8;
+  background: #fff5f8;
 }
 
 body {
@@ -16,6 +16,14 @@ main {
 
 h1 {
   margin: 0 0 24px;
+  font-family: Pacifico, cursive;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+h1 span {
+  color: #e58fb0;
 }
 
 h2 {
@@ -25,7 +33,7 @@ h2 {
 
 .card {
   padding: 20px;
-  border: 1px solid #e3e5e8;
+  border: 1px solid #f6d5e0;
   border-radius: 12px;
   background: #ffffff;
 }
@@ -91,8 +99,8 @@ h2 {
 }
 
 .tabs .active {
-  border-color: #1b5fb0;
-  background: #1b5fb0;
+  border-color: #ad4169;
+  background: #ad4169;
   color: #ffffff;
 }
 
@@ -109,7 +117,7 @@ h2 {
 }
 
 .jobs a {
-  color: #1b5fb0;
+  color: #ad4169;
 }
 
 .tags {
@@ -157,4 +165,38 @@ h2 {
 
 .loading {
   opacity: 0.5;
+}
+
+.rings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.rings > div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.ring {
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 130px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+}
+
+.ring span {
+  display: grid;
+  place-items: center;
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
 }

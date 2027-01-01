@@ -25,7 +25,7 @@ function BarChart({ title, url, toRows, format, children }) {
       cliponaxis: false,
       hovertext: rows.map((row) => row.hover),
       hoverinfo: 'text',
-      marker: { color: '#257de0', cornerradius: 4 },
+      marker: { color: '#e58fb0', cornerradius: 4 },
     }
     const layout = {
       height: rows.length * ROW_HEIGHT + 20,
