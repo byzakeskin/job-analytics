@@ -1,29 +1,35 @@
 import Plotly from 'plotly.js-basic-dist-min'
 import { useEffect, useRef } from 'react'
 
+import useApi from './useApi.js'
+
 const ROW_HEIGHT = 28
 
-function BarChart({ title, labels, values, hoverTexts, suffix = '' }) {
+function BarChart({ title, url, toRows, format }) {
   const chartRef = useRef(null)
+  const { data, error } = useApi(url)
 
   useEffect(() => {
-    const data = [
-      {
-        type: 'bar',
-        orientation: 'h',
-        x: values,
-        y: labels,
-        text: values.map((value) => `${value}${suffix}`),
-        textposition: 'outside',
-        cliponaxis: false,
-        hovertext: hoverTexts,
-        hoverinfo: 'text',
-        marker: { color: '#257de0', cornerradius: 4 },
-      },
-    ]
+    if (!data || !chartRef.current) {
+      return
+    }
+
+    const rows = toRows(data)
+    const trace = {
+      type: 'bar',
+      orientation: 'h',
+      x: rows.map((row) => row.value),
+      y: rows.map((row) => row.label),
+      text: rows.map((row) => format(row.value)),
+      textposition: 'outside',
+      cliponaxis: false,
+      hovertext: rows.map((row) => row.hover),
+      hoverinfo: 'text',
+      marker: { color: '#257de0', cornerradius: 4 },
+    }
     const layout = {
-      height: labels.length * ROW_HEIGHT + 20,
-      margin: { t: 10, r: 60, b: 10, l: 10 },
+      height: rows.length * ROW_HEIGHT + 20,
+      margin: { t: 10, r: 70, b: 10, l: 10 },
       bargap: 0.35,
       font: { family: 'system-ui, sans-serif', size: 14, color: '#191919' },
       xaxis: { visible: false, fixedrange: true },
@@ -35,16 +41,20 @@ function BarChart({ title, labels, values, hoverTexts, suffix = '' }) {
         ticksuffix: '  ',
       },
     }
-    Plotly.react(chartRef.current, data, layout, {
+    Plotly.react(chartRef.current, [trace], layout, {
       displayModeBar: false,
       responsive: true,
     })
-  }, [labels, values, hoverTexts, suffix])
+  }, [data, toRows, format])
+
+  const isEmpty = data && toRows(data).length === 0
 
   return (
     <section className="card">
       <h2>{title}</h2>
-      <div ref={chartRef} />
+      {error && <p>{error}</p>}
+      {isEmpty && <p>No data for these filters.</p>}
+      {!isEmpty && <div ref={chartRef} />}
     </section>
   )
 }
