@@ -43,13 +43,14 @@ export const CHARTS = [
   },
   {
     title: 'Top cities',
+    type: 'column',
     path: '/api/locations',
     format: count,
     toRows: (data) =>
-      data.slice(0, 10).map((item) => ({
-        label: `${item.city}, ${item.state ?? item.country}`,
+      data.slice(0, 7).map((item) => ({
+        label: `${item.city} ${item.state ?? item.country}`.replaceAll(' ', '<br>'),
         value: item.total,
-        hover: `${item.share}% of postings with a known city`,
+        hover: `${item.city}: ${item.share}% of postings with a known city`,
       })),
   },
   {

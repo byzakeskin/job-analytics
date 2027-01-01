@@ -4,10 +4,38 @@ import { useEffect, useRef } from 'react'
 import useApi from './useApi.js'
 
 const ROW_HEIGHT = 28
+const COLUMN_CHART_HEIGHT = 300
 
-function BarChart({ title, url, toRows, format, children }) {
+function getLayout(isVertical, rowCount) {
+  const values = { visible: false, fixedrange: true }
+  const labels = { type: 'category', automargin: true, fixedrange: true }
+  const layout = {
+    bargap: 0.35,
+    font: { family: 'system-ui, sans-serif', size: 14, color: '#191919' },
+  }
+
+  if (isVertical) {
+    return {
+      ...layout,
+      height: COLUMN_CHART_HEIGHT,
+      bargap: rowCount < 4 ? 0.7 : 0.35,
+      margin: { t: 30, r: 10, b: 10, l: 10 },
+      xaxis: { ...labels, tickfont: { size: 12 } },
+      yaxis: values,
+    }
+  }
+  return {
+    ...layout,
+    height: rowCount * ROW_HEIGHT + 20,
+    margin: { t: 10, r: 70, b: 10, l: 10 },
+    xaxis: values,
+    yaxis: { ...labels, autorange: 'reversed', ticksuffix: '  ' },
+  }
+}
+
+function BarChart({ title, url, toRows, format, isVertical = false, children }) {
   const chartRef = useRef(null)
-    const { data, error, isLoading } = useApi(url)
+  const { data, error, isLoading } = useApi(url)
 
   useEffect(() => {
     if (!data || !chartRef.current) {
@@ -15,11 +43,13 @@ function BarChart({ title, url, toRows, format, children }) {
     }
 
     const rows = toRows(data)
+    const values = rows.map((row) => row.value)
+    const labels = rows.map((row) => row.label)
     const trace = {
       type: 'bar',
-      orientation: 'h',
-      x: rows.map((row) => row.value),
-      y: rows.map((row) => row.label),
+      orientation: isVertical ? 'v' : 'h',
+      x: isVertical ? labels : values,
+      y: isVertical ? values : labels,
       text: rows.map((row) => format(row.value)),
       textposition: 'outside',
       cliponaxis: false,
@@ -27,30 +57,16 @@ function BarChart({ title, url, toRows, format, children }) {
       hoverinfo: 'text',
       marker: { color: '#e58fb0', cornerradius: 4 },
     }
-    const layout = {
-      height: rows.length * ROW_HEIGHT + 20,
-      margin: { t: 10, r: 70, b: 10, l: 10 },
-      bargap: 0.35,
-      font: { family: 'system-ui, sans-serif', size: 14, color: '#191919' },
-      xaxis: { visible: false, fixedrange: true },
-      yaxis: {
-        type: 'category',
-        autorange: 'reversed',
-        automargin: true,
-        fixedrange: true,
-        ticksuffix: '  ',
-      },
-    }
-    Plotly.react(chartRef.current, [trace], layout, {
+    Plotly.react(chartRef.current, [trace], getLayout(isVertical, rows.length), {
       displayModeBar: false,
       responsive: true,
     })
-  }, [data, toRows, format])
+  }, [data, toRows, format, isVertical])
 
   const isEmpty = data && toRows(data).length === 0
 
   return (
-      <section className={isLoading ? 'card loading' : 'card'}>
+    <section className={isLoading ? 'card loading' : 'card'}>
       <h2>{title}</h2>
       {children}
       {error && <p>{error}</p>}
