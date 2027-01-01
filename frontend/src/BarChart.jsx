@@ -36,7 +36,16 @@ function getLayout(isVertical, rowCount) {
   }
 }
 
-function BarChart({ title, url, toRows, format, isVertical = false, color = COLORS.red, children }) {
+function BarChart({
+  title,
+  url,
+  toRows,
+  format,
+  isVertical = false,
+  color = COLORS.red,
+  Details,
+  children,
+}) {
   const chartRef = useRef(null)
   const { data, error, isLoading } = useApi(url)
 
@@ -75,6 +84,7 @@ function BarChart({ title, url, toRows, format, isVertical = false, color = COLO
       {error && <p>{error}</p>}
       {isEmpty && <p>No data for these filters.</p>}
       {!isEmpty && <div ref={chartRef} />}
+      {data && !isEmpty && Details && <Details data={data} />}
     </section>
   )
 }

@@ -2,7 +2,7 @@ import { COLORS } from './colors.js'
 
 export const percent = (value) => `${value}%`
 const count = (value) => value.toLocaleString('en-US')
-const dollars = (value) => `$${value.toLocaleString('en-US')}`
+export const dollars = (value) => `$${value.toLocaleString('en-US')}`
 
 export const CHARTS = [
   {
@@ -33,6 +33,7 @@ export const CHARTS = [
   {
     title: 'Median yearly salary by level',
     color: COLORS.navy,
+    hasSalaryTable: true,
     path: '/api/levels',
     format: dollars,
     toRows: (data) =>
