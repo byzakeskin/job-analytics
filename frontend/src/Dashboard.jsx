@@ -5,6 +5,7 @@ import { DATASETS } from './datasets.js'
 import Findings from './Findings.jsx'
 import PieChart from './PieChart.jsx'
 import RelatedSkills from './RelatedSkills.jsx'
+import SalaryTable from './SalaryTable.jsx'
 import SkillCombinations from './SkillCombinations.jsx'
 import SkillRings from './SkillRings.jsx'
 
@@ -29,6 +30,7 @@ function Dashboard({ filters }) {
               format={chart.format}
               color={chart.color}
               isVertical={chart.type === 'column'}
+              Details={chart.hasSalaryTable ? SalaryTable : null}
             />
           )
         })}
