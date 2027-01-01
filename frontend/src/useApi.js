@@ -29,7 +29,7 @@ function useApi(url) {
     return () => controller.abort()
   }, [url])
 
-    return { data, error, isLoading: loadedUrl !== url }
+  return { data, error, isLoading: loadedUrl !== url }
 }
 
 export default useApi

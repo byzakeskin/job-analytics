@@ -22,6 +22,7 @@ GREENHOUSE_COMPANIES = {
     "jetbrains": "JetBrains",
 }
 
+
 def fetch_lever(slug, company):
     url = f"https://api.lever.co/v0/postings/{slug}?mode=json"
     response = requests.get(url, timeout=30)

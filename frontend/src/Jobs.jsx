@@ -52,7 +52,7 @@ function Jobs() {
             ))}
           </select>
         </label>
-                <label>
+        <label>
           Level
           <select name="level" value={search.level} onChange={handleChange}>
             <option value="">All levels</option>
