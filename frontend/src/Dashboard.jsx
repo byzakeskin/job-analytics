@@ -18,7 +18,7 @@ function Dashboard({ filters }) {
 
   return (
     <>
-      <Findings query={query} />
+      <Findings query={query} filters={filters} />
       <SkillRings query={query} />
       <div className="charts">
         {CHARTS.map((chart) => {
