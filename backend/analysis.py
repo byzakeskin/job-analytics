@@ -16,7 +16,7 @@ YEARLY_FACTORS = {
     "HOURLY": 2080,
 }
 
-def load_postings(**filters):
+def load_postings(technology=None, **filters):
     query = select(
         Posting.id,
         Posting.title,
@@ -34,6 +34,9 @@ def load_postings(**filters):
     )
     for column, value in filters.items():
         query = query.where(getattr(Posting, column) == value)
+    if technology:
+        with_skill = select(PostingSkill.posting_id).where(PostingSkill.skill == technology)
+        query = query.where(Posting.id.in_(with_skill))
     return pd.read_sql(query, engine)
 
 

@@ -11,7 +11,7 @@ from backend.analysis import (
 from backend.jobs import search_jobs
 from backend.upload import save_upload
 
-FILTERS = ["source", "field", "level", "city", "state", "country", "company"]
+FILTERS = ["source", "field", "level", "city", "state", "country", "company", "technology"]
 JOB_FILTERS = ["title", "location", "skill", "field", "level"]
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
@@ -21,6 +21,13 @@ def filtered_postings():
     if request.args.get("is_open") == "true":
         filters["is_open"] = True
     return load_postings(**filters)
+
+
+def without_selected(table, column):
+    technology = request.args.get("technology")
+    if not technology or table.empty:
+        return table
+    return table[table[column] != technology]
 
 
 def json_response(table):
@@ -34,7 +41,8 @@ def index():
 
 @app.route("/api/skills")
 def skills():
-    return json_response(skill_demand(filtered_postings()))
+    demand = skill_demand(filtered_postings())
+    return json_response(without_selected(demand, "skill"))
 
 
 @app.route("/api/levels")
@@ -56,7 +64,8 @@ def companies():
 @app.route("/api/related-skills")
 def related():
     skill = request.args.get("skill", "")
-    return json_response(related_skills(filtered_postings(), skill))
+    rules = related_skills(filtered_postings(), skill)
+    return json_response(without_selected(rules, "target"))
 
 
 @app.route("/api/jobs")
