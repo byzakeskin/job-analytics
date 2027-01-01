@@ -1,39 +1,34 @@
 import { useState } from 'react'
-import BarChart from './BarChart.jsx'
-import { CHARTS } from './charts.js'
-import Filters from './Filters.jsx'
-import RelatedSkills from './RelatedSkills.jsx'
 
-const DATASETS = {
-  linkedin: { source: 'linkedin' },
-  open: { is_open: 'true' },
+import Dashboard from './Dashboard.jsx'
+import Jobs from './Jobs.jsx'
+
+const PAGES = {
+  Dashboard: Dashboard,
+  'Open jobs': Jobs,
 }
 
 function App() {
-  const [filters, setFilters] = useState({ dataset: 'linkedin', field: '', level: '' })
-
-  const { dataset, ...others } = filters
-  const query = new URLSearchParams({ ...DATASETS[dataset], ...others })
+  const [page, setPage] = useState('Dashboard')
+  const Page = PAGES[page]
 
   return (
     <main>
       <h1>JobAnalytics</h1>
-      <Filters filters={filters} onChange={setFilters} />
-      <div className="charts">
-        {CHARTS.map((chart) => (
-          <BarChart
-            key={chart.title}
-            title={chart.title}
-            url={`${chart.path}?${query}`}
-            toRows={chart.toRows}
-            format={chart.format}
-          />
+      <nav className="tabs">
+        {Object.keys(PAGES).map((name) => (
+          <button
+            key={name}
+            className={name === page ? 'active' : ''}
+            onClick={() => setPage(name)}
+          >
+            {name}
+          </button>
         ))}
-        <RelatedSkills query={query} />
-      </div>
+      </nav>
+      <Page />
     </main>
   )
 }
 
 export default App
-

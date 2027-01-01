@@ -44,7 +44,7 @@ h2 {
   text-transform: capitalize;
 }
 
-.filters select, .skill-select select {
+.filters input, .filters select, .skill-select select {
   min-width: 160px;
   padding: 8px;
   border: 1px solid #c9ccd1;
@@ -72,4 +72,56 @@ h2 {
 .skill-select {
   width: fit-content;
   margin-bottom: 12px;
+}
+
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tabs button {
+  padding: 8px 16px;
+  border: 1px solid #c9ccd1;
+  border-radius: 8px;
+  background: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tabs .active {
+  border-color: #1b5fb0;
+  background: #1b5fb0;
+  color: #ffffff;
+}
+
+.jobs {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.jobs p {
+  margin: 0;
+  color: #666666;
+}
+
+.jobs a {
+  color: #1b5fb0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tags span {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #eef1f5;
+  font-size: 13px;
 }
