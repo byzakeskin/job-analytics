@@ -54,9 +54,7 @@ export function getFindings({ skills, levels, locations, companies, filters }) {
   findings.push(salaryFinding(levels))
   if (locations.length > 0 && !filters.city) {
     const [top] = locations
-    findings.push(
-      `${top.city} has the most postings: ${top.share}% of those with a known city.`,
-    )
+    findings.push(`${top.city} has the most postings: ${top.share}% of those with a known city.`)
   }
   if (companies.length > 0) {
     const [top] = companies

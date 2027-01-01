@@ -13,7 +13,9 @@ function SkillRings({ query }) {
         <div key={item.skill}>
           <div
             className="ring"
-            style={{ background: `conic-gradient(var(--red) ${item.share}%, rgb(102 155 188 / 35%) 0)` }}
+            style={{
+              background: `conic-gradient(var(--red) ${item.share}%, rgb(102 155 188 / 35%) 0)`,
+            }}
           >
             <span>{item.share}%</span>
           </div>

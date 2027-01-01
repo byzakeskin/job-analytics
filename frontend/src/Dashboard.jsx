@@ -37,7 +37,7 @@ function Dashboard({ filters }) {
         <SkillCombinations query={query} />
         <RelatedSkills query={query} />
       </div>
-        <AboutData dataset={dataset} />
+      <AboutData dataset={dataset} />
     </>
   )
 }

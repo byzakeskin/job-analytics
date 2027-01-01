@@ -1,6 +1,8 @@
 from pathlib import Path
+
 import pandas as pd
 from sqlalchemy import delete
+
 from backend.clean import classify_level, classify_title
 from backend.database import PostingSkill, engine
 from backend.locations import parse_location
@@ -42,7 +44,7 @@ def save_postings(postings, source, is_open):
     postings["level"] = [
         classify_level(title, label)
         for title, label in zip(postings["title"], postings["experience_level"])
-    ]    
+    ]
     postings = postings.assign(field=postings["title"].map(classify_title))
     postings = postings.dropna(subset=["field"])
     postings = postings.drop_duplicates(
@@ -58,6 +60,7 @@ def save_postings(postings, source, is_open):
     postings.to_sql("postings", engine, if_exists="append", index=False)
     return len(postings)
 
+
 def save_skills():
     postings = pd.read_sql(
         "SELECT id AS posting_id, description FROM postings "
@@ -72,6 +75,7 @@ def save_skills():
     skills = pd.DataFrame(rows, columns=["posting_id", "skill", "phrase"])
     skills.to_sql("posting_skills", engine, if_exists="append", index=False)
     return len(skills)
+
 
 def rebuild_skills():
     with engine.begin() as connection:

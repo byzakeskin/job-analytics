@@ -5,10 +5,10 @@ from backend.analysis import (
     level_summary,
     load_postings,
     location_summary,
+    related_skills,
     skill_combinations,
     skill_demand,
     skill_matrix,
-    related_skills,
 )
 from backend.jobs import search_jobs
 from backend.upload import save_upload
@@ -17,6 +17,7 @@ FILTERS = ["source", "field", "level", "city", "state", "country", "company", "t
 JOB_FILTERS = ["title", "location", "skill", "field", "level"]
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
+
 
 def filtered_postings():
     filters = {name: request.args[name] for name in FILTERS if request.args.get(name)}
