@@ -1,8 +1,9 @@
 import { useState } from 'react'
-
+import AboutData from './AboutData.jsx'
 import BarChart from './BarChart.jsx'
 import { CHARTS } from './charts.js'
 import Filters from './Filters.jsx'
+import Findings from './Findings.jsx'
 import RelatedSkills from './RelatedSkills.jsx'
 
 const DATASETS = {
@@ -20,6 +21,7 @@ function Dashboard() {
   return (
     <>
       <Filters filters={filters} onChange={setFilters} />
+      <Findings query={query} />
       <div className="charts">
         {CHARTS.map((chart) => (
           <BarChart
@@ -32,6 +34,7 @@ function Dashboard() {
         ))}
         <RelatedSkills query={query} />
       </div>
+        <AboutData dataset={dataset} />
     </>
   )
 }
