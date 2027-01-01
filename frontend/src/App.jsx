@@ -22,34 +22,46 @@ function App() {
   })
   const Page = PAGES[page]
 
+  const isDashboard = page === 'Dashboard'
+  const logo = (
+    <h1>
+      Job<span>Analytics</span>
+    </h1>
+  )
+
   return (
     <div className="layout">
-      <aside className="sidebar">
-        <h1>
-          Job<span>Analytics</span>
-        </h1>
-        <nav className="tabs">
-          {Object.keys(PAGES).map((name) => (
-            <button
-              key={name}
-              className={name === page ? 'active' : ''}
-              onClick={() => setPage(name)}
-            >
-              {name}
-            </button>
-          ))}
-        </nav>
-        {page === 'Dashboard' && <Filters filters={filters} onChange={setFilters} />}
-        <footer>
-          <b>Beyza Nur Keskin</b>
-          <span>İleri Programlama</span>
-          <span>Doç. Dr. Celal Onur Gökçe</span>
-          <span>Afyon Kocatepe Üniversitesi</span>
-        </footer>
-      </aside>
-      <main>
-        <Page filters={filters} />
-      </main>
+      {isDashboard && (
+        <aside className="sidebar">
+          {logo}
+          <Filters filters={filters} onChange={setFilters} />
+        </aside>
+      )}
+      <div className="content">
+        <main>
+          <header>
+            {!isDashboard && logo}
+            <nav className="tabs glass">
+              {Object.keys(PAGES).map((name) => (
+                <button
+                  key={name}
+                  className={name === page ? 'active' : ''}
+                  onClick={() => setPage(name)}
+                >
+                  {name}
+                </button>
+              ))}
+            </nav>
+          </header>
+          <Page filters={filters} />
+        </main>
+      </div>
+      <footer className="glass">
+        <b>Beyza Nur Keskin</b>
+        <span>İleri Programlama</span>
+        <span>Doç. Dr. Celal Onur Gökçe</span>
+        <span>Afyon Kocatepe Üniversitesi</span>
+      </footer>
     </div>
   )
 }
