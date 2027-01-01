@@ -78,7 +78,33 @@ COMPILED_PATTERNS = {
     for skill, pattern in SKILL_PATTERNS.items()
 }
 
+PHRASE_PATTERNS = {
+    "Power BI": r"(build|creat|develop|design)\w*(\W+\w+){0,4}\W+dashboards?|dashboard\S* (oluştur|hazırla|geliştir)",
+    "Git": r"(version|source)( code)? control|(sürüm|versiyon) kontrol",
+    "SQL": r"(?<!non.)relational database|(complex|database) queries|ilişkisel veri ?taban",
+    "REST API": r"(build|creat|develop|design)\w*(\W+\w+){0,3}\W+apis?\b|\bapi\S* (geliştir|tasarla)",
+    "Docker": r"containeri[sz]|konteyner",
+    "Terraform": r"infrastructure.as.code|kod olarak altyapı",
+}
+
+COMPILED_PHRASES = {
+    skill: re.compile(pattern, re.IGNORECASE)
+    for skill, pattern in PHRASE_PATTERNS.items()
+}
+
+OTHER_DASHBOARD_TOOLS = re.compile(
+    r"tableau|looker|grafana|kibana|datadog|splunk|qlik|quicksight", re.IGNORECASE
+)
+
+
 def extract_skills(text):
-    return [
+    skills = [
         skill for skill, pattern in COMPILED_PATTERNS.items() if pattern.search(text)
     ]
+    for skill, pattern in COMPILED_PHRASES.items():
+        if skill in skills or not pattern.search(text):
+            continue
+        if skill == "Power BI" and OTHER_DASHBOARD_TOOLS.search(text):
+            continue
+        skills.append(skill)
+    return skills

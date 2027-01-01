@@ -1,7 +1,8 @@
 from pathlib import Path
 import pandas as pd
+from sqlalchemy import delete
 from backend.clean import classify_level, classify_title
-from backend.database import engine
+from backend.database import PostingSkill, engine
 from backend.locations import parse_location
 from backend.skills import extract_skills
 
@@ -68,3 +69,8 @@ def save_skills():
     skills = postings[["posting_id", "skill"]].explode("skill").dropna()
     skills.to_sql("posting_skills", engine, if_exists="append", index=False)
     return len(skills)
+
+def rebuild_skills():
+    with engine.begin() as connection:
+        connection.execute(delete(PostingSkill))
+    return save_skills()
