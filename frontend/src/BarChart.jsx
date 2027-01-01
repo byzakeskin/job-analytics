@@ -6,8 +6,10 @@ import useApi from './useApi.js'
 
 const ROW_HEIGHT = 28
 const COLUMN_CHART_HEIGHT = 300
+const NARROW_CHART = 400
 
-function getLayout(isVertical, rowCount) {
+function getLayout(isVertical, rowCount, width) {
+  const isNarrow = width < NARROW_CHART
   const values = { visible: false, fixedrange: true }
   const labels = { type: 'category', automargin: true, fixedrange: true }
   const layout = {
@@ -23,7 +25,7 @@ function getLayout(isVertical, rowCount) {
       height: COLUMN_CHART_HEIGHT,
       bargap: rowCount < 4 ? 0.7 : 0.35,
       margin: { t: 30, r: 10, b: 10, l: 10 },
-      xaxis: { ...labels, tickfont: { size: 12 } },
+      xaxis: { ...labels, tickangle: 0, tickfont: { size: isNarrow ? 9 : 12 } },
       yaxis: values,
     }
   }
@@ -32,7 +34,12 @@ function getLayout(isVertical, rowCount) {
     height: rowCount * ROW_HEIGHT + 20,
     margin: { t: 10, r: 70, b: 10, l: 10 },
     xaxis: values,
-    yaxis: { ...labels, autorange: 'reversed', ticksuffix: '  ' },
+    yaxis: {
+      ...labels,
+      autorange: 'reversed',
+      ticksuffix: '  ',
+      tickfont: { size: isNarrow ? 12 : 14 },
+    },
   }
 }
 
@@ -69,7 +76,8 @@ function BarChart({
       hoverinfo: 'text',
       marker: { color, cornerradius: 4 },
     }
-    Plotly.react(chartRef.current, [trace], getLayout(isVertical, rows.length), {
+    const layout = getLayout(isVertical, rows.length, chartRef.current.clientWidth)
+    Plotly.react(chartRef.current, [trace], layout, {
       displayModeBar: false,
       responsive: true,
     })
