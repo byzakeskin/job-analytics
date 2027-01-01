@@ -16,6 +16,7 @@ export const CHARTS = [
   },
   {
     title: 'Postings by level',
+    type: 'pie',
     path: '/api/levels',
     format: count,
     toRows: (data) =>
