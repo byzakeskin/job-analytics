@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { plural } from './charts.js'
 import useApi from './useApi.js'
 
 function SkillTag({ name, phrase }) {
@@ -63,7 +64,7 @@ function Jobs() {
         </label>
       </div>
       {error && <p>{error}</p>}
-      {jobs && <p>{jobs.length} open jobs</p>}
+      {jobs && <p>{plural(jobs.length, 'open job')}</p>}
       <ul className="jobs">
         {jobs?.map((job) => (
           <li key={job.id} className="card">

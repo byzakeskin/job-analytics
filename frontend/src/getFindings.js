@@ -1,3 +1,5 @@
+import { plural } from './charts.js'
+
 const MIN_POSTINGS = 30
 const MIN_SALARIES = 20
 
@@ -30,7 +32,7 @@ export function getHeadline({ skills, levels, filters }) {
   const [top] = skills
   return {
     text: `${top.skill} is requested in ${top.share}% of ${group} postings${place}${condition}.`,
-    note: `Based on ${number(total)} postings`,
+    note: `Based on ${plural(total, 'posting')}`,
   }
 }
 
@@ -40,7 +42,9 @@ export function getFindings({ skills, levels, locations, companies, filters }) {
     return ['No postings match these filters.']
   }
 
-  const findings = [`${number(total)} postings match these filters.`]
+  const findings = [
+    `${plural(total, 'posting')} ${total === 1 ? 'matches' : 'match'} these filters.`,
+  ]
   if (total < MIN_POSTINGS) {
     findings.push('This is a small sample, so read the percentages with care.')
   }

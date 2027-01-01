@@ -1,14 +1,14 @@
 import { useState } from 'react'
 
 import BarChart from './BarChart.jsx'
-import { percent } from './charts.js'
+import { percent, plural } from './charts.js'
 import useApi from './useApi.js'
 
 const toRows = (data) =>
   data.slice(0, 10).map((item) => ({
     label: item.target,
     value: item.confidence,
-    hover: `${item.total} postings ask for both, lift ${item.lift}`,
+    hover: `Requested together in ${plural(item.total, 'posting')}, lift ${item.lift}`,
   }))
 
 function RelatedSkills({ query }) {

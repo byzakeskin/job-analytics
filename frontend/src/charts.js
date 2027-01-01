@@ -2,6 +2,7 @@ import { COLORS } from './colors.js'
 
 export const percent = (value) => `${value}%`
 const count = (value) => value.toLocaleString('en-US')
+export const plural = (value, noun) => `${count(value)} ${noun}${value === 1 ? '' : 's'}`
 export const dollars = (value) => `$${value.toLocaleString('en-US')}`
 
 export const CHARTS = [
@@ -13,7 +14,7 @@ export const CHARTS = [
       data.slice(0, 15).map((item) => ({
         label: item.skill,
         value: item.share,
-        hover: `${item.skill}: ${item.total} postings`,
+        hover: `${item.skill}: ${plural(item.total, 'posting')}`,
       })),
   },
   {
@@ -27,7 +28,7 @@ export const CHARTS = [
         .map((item) => ({
           label: item.level,
           value: item.total,
-          hover: `${item.level}: ${item.total} postings`,
+          hover: `${item.level}: ${plural(item.total, 'posting')}`,
         })),
   },
   {
@@ -42,7 +43,7 @@ export const CHARTS = [
         .map((item) => ({
           label: item.level,
           value: item.median_salary,
-          hover: `Based on ${item.salary_count} postings with a salary`,
+          hover: `Based on ${plural(item.salary_count, 'posting')} with a salary`,
         })),
   },
   {
@@ -67,7 +68,7 @@ export const CHARTS = [
       data.slice(0, 10).map((item) => ({
         label: item.company,
         value: item.total,
-        hover: `${item.total} postings, ${item.unique_titles} unique titles`,
+        hover: `${plural(item.total, 'posting')}, ${plural(item.unique_titles, 'unique title')}`,
       })),
   },
 ]
