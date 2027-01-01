@@ -41,6 +41,7 @@ class PostingSkill(Base):
 
     posting_id: Mapped[int] = mapped_column(ForeignKey("postings.id"), primary_key=True)
     skill: Mapped[str] = mapped_column(primary_key=True)
+    phrase: Mapped[str | None]
 
     
 def create_tables():
