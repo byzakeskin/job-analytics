@@ -9,6 +9,7 @@ body {
 }
 
 main {
+  position: relative;
   max-width: 1100px;
   margin: 0 auto;
   padding: 24px 24px 140px;
@@ -266,9 +267,28 @@ footer {
   min-height: 100vh;
 }
 
+.bubbles {
+  position: sticky;
+  top: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.bubbles span {
+  position: absolute;
+  background: url('/bubble.webp') center / contain no-repeat;
+}
+
+@media (max-width: 1500px) {
+  .bubbles {
+    display: none;
+  }
+}
+
 .content {
   flex: 1;
   min-width: 0;
+  overflow-x: clip;
   background: url('/waves.svg') 0 0 / 100% 320px no-repeat;
 }
 

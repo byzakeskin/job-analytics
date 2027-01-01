@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import Bubbles from './Bubbles.jsx'
 import Dashboard from './Dashboard.jsx'
 import Filters from './Filters.jsx'
 import Jobs from './Jobs.jsx'
@@ -38,6 +39,7 @@ function App() {
         </aside>
       )}
       <div className="content">
+        <Bubbles />
         <main>
           <header>
             {!isDashboard && logo}
