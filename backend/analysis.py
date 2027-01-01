@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import combinations
 
 import pandas as pd
@@ -41,9 +41,21 @@ def load_postings(technology=None, **filters):
     return pd.read_sql(query, engine)
 
 
+def load_skills(postings):
+    skills = pd.read_sql(select(PostingSkill.posting_id, PostingSkill.skill), engine)
+    return skills[skills["posting_id"].isin(postings["id"])]
+
+
+def skills_by_posting(postings):
+    skills = load_skills(postings)
+    groups = defaultdict(list)
+    for posting_id, skill in zip(skills["posting_id"], skills["skill"]):
+        groups[posting_id].append(skill)
+    return groups.values()
+
+
 def skill_demand(postings):
-    skills = pd.read_sql(select(PostingSkill), engine)
-    skills = skills[skills["posting_id"].isin(postings["id"])]
+    skills = load_skills(postings)
 
     demand = skills["skill"].value_counts().reset_index(name="total")
     demand["share"] = (demand["total"] / len(postings) * 100).round(1)
@@ -51,13 +63,10 @@ def skill_demand(postings):
 
 
 def skill_rules(postings, size=2, min_support=1):
-    skills = pd.read_sql(select(PostingSkill), engine)
-    skills = skills[skills["posting_id"].isin(postings["id"])]
-
     counts = Counter()
-    for _, group in skills.groupby("posting_id")["skill"]:
+    for names in skills_by_posting(postings):
         for length in range(1, size + 1):
-            counts.update(combinations(sorted(group), length))
+            counts.update(combinations(sorted(names), length))
 
     rules = []
     for items, total in counts.items():
@@ -92,12 +101,9 @@ def related_skills(postings, skill):
 
 
 def skill_combinations(postings, size, limit=5):
-    skills = pd.read_sql(select(PostingSkill), engine)
-    skills = skills[skills["posting_id"].isin(postings["id"])]
-
     counts = Counter()
-    for _, group in skills.groupby("posting_id")["skill"]:
-        counts.update(combinations(sorted(group), size))
+    for names in skills_by_posting(postings):
+        counts.update(combinations(sorted(names), size))
 
     return [
         {
@@ -110,8 +116,7 @@ def skill_combinations(postings, size, limit=5):
 
 
 def skill_matrix(postings, limit=6):
-    skills = pd.read_sql(select(PostingSkill), engine)
-    skills = skills[skills["posting_id"].isin(postings["id"])]
+    skills = load_skills(postings)
 
     if skills.empty:
         return {"skills": [], "counts": []}
