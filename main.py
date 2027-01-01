@@ -5,7 +5,9 @@ from backend.analysis import (
     level_summary,
     load_postings,
     location_summary,
+    skill_combinations,
     skill_demand,
+    skill_matrix,
     related_skills,
 )
 from backend.jobs import search_jobs
@@ -66,6 +68,16 @@ def related():
     skill = request.args.get("skill", "")
     rules = related_skills(filtered_postings(), skill)
     return json_response(without_selected(rules, "target"))
+
+
+@app.route("/api/skill-combinations")
+def combinations():
+    postings = filtered_postings()
+    return {
+        "pairs": skill_combinations(postings, size=2),
+        "triples": skill_combinations(postings, size=3),
+        "matrix": skill_matrix(postings),
+    }
 
 
 @app.route("/api/jobs")

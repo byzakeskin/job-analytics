@@ -5,6 +5,7 @@ import { DATASETS } from './datasets.js'
 import Findings from './Findings.jsx'
 import PieChart from './PieChart.jsx'
 import RelatedSkills from './RelatedSkills.jsx'
+import SkillCombinations from './SkillCombinations.jsx'
 import SkillRings from './SkillRings.jsx'
 
 function Dashboard({ filters }) {
@@ -30,6 +31,7 @@ function Dashboard({ filters }) {
             />
           )
         })}
+        <SkillCombinations query={query} />
         <RelatedSkills query={query} />
       </div>
         <AboutData dataset={dataset} />
