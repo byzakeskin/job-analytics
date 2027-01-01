@@ -1,3 +1,4 @@
+import { plural } from './charts.js'
 import useApi from './useApi.js'
 
 function SkillRings({ query }) {
@@ -20,7 +21,7 @@ function SkillRings({ query }) {
             <span>{item.share}%</span>
           </div>
           <b>{item.skill}</b>
-          <small>{item.total.toLocaleString('en-US')} postings</small>
+          <small>{plural(item.total, 'posting')}</small>
         </div>
       ))}
     </section>

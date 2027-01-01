@@ -1,3 +1,4 @@
+import { plural } from './charts.js'
 import useApi from './useApi.js'
 
 function CombinationList({ title, items }) {
@@ -10,7 +11,7 @@ function CombinationList({ title, items }) {
           <li key={item.skills}>
             <b>{item.skills}</b>
             <span>
-              {item.total.toLocaleString('en-US')} postings ({item.share}%)
+              {plural(item.total, 'posting')} ({item.share}%)
             </span>
           </li>
         ))}
