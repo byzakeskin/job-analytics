@@ -154,6 +154,23 @@ h2 {
   text-align: center;
 }
 
+.salaries {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.salaries th, .salaries td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--blue);
+  text-align: right;
+}
+
+.salaries th:first-child {
+  text-align: left;
+}
+
 .skill-select {
   width: fit-content;
   margin-bottom: 12px;
