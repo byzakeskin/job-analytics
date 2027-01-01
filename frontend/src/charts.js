@@ -1,3 +1,5 @@
+import { COLORS } from './colors.js'
+
 export const percent = (value) => `${value}%`
 const count = (value) => value.toLocaleString('en-US')
 const dollars = (value) => `$${value.toLocaleString('en-US')}`
@@ -30,6 +32,7 @@ export const CHARTS = [
   },
   {
     title: 'Median yearly salary by level',
+    color: COLORS.navy,
     path: '/api/levels',
     format: dollars,
     toRows: (data) =>
@@ -43,6 +46,7 @@ export const CHARTS = [
   },
   {
     title: 'Top cities',
+    color: COLORS.blue,
     type: 'column',
     path: '/api/locations',
     format: count,
@@ -55,6 +59,7 @@ export const CHARTS = [
   },
   {
     title: 'Top companies',
+    color: COLORS.maroon,
     path: '/api/companies',
     format: count,
     toRows: (data) =>

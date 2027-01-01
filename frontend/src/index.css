@@ -1,7 +1,13 @@
 :root {
   font-family: 'DM Sans', sans-serif;
+  --maroon: #780000;
+  --red: #c1121f;
+  --cream: #fdf0d5;
+  --navy: #003049;
+  --blue: #669bbc;
+
   color: #191919;
-  background: #ffffff;
+  background: var(--cream);
 }
 
 body {
@@ -26,6 +32,10 @@ header {
 
 header h1 {
   margin: 0;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--cream);
   font-size: 34px;
 }
 
@@ -38,7 +48,7 @@ h1 {
 }
 
 h1 span {
-  color: #e58fb0;
+  color: var(--blue);
 }
 
 h2 {
@@ -49,9 +59,9 @@ h2 {
 
 .card {
   padding: 20px;
-  border: 1px solid #f6d5e0;
+  border: 1px solid var(--blue);
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--cream);
 }
 
 .filters {
@@ -71,9 +81,9 @@ h2 {
 .filters input, .filters select, .skill-select select {
   min-width: 160px;
   padding: 8px;
-  border: 1px solid #c9ccd1;
+  border: 1px solid var(--blue);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--cream);
   font: inherit;
 }
 
@@ -101,7 +111,7 @@ h2 {
 
 .combinations h3 {
   margin: 0 0 12px;
-  color: #ad4169;
+  color: var(--maroon);
   font-size: 14px;
 }
 
@@ -117,10 +127,6 @@ h2 {
   display: grid;
   gap: 2px;
   font-size: 14px;
-}
-
-.combinations span {
-  color: #666666;
 }
 
 .matrix {
@@ -155,10 +161,10 @@ h2 {
 
 
 .glass {
-  border: 1px solid #ffffff;
-  background: rgb(253 228 237 / 55%);
+  border: 1px solid var(--cream);
+  background: rgb(253 240 213 / 65%);
   backdrop-filter: blur(8px);
-  box-shadow: 0 4px 20px rgb(173 65 105 / 20%);
+  box-shadow: 0 4px 20px rgb(0 48 73 / 25%);
 }
 
 .tabs {
@@ -171,9 +177,9 @@ h2 {
 
 .tabs button, .upload button {
   padding: 8px 16px;
-  border: 1px solid #c9ccd1;
+  border: 1px solid var(--blue);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--cream);
   font: inherit;
   cursor: pointer;
 }
@@ -187,8 +193,8 @@ h2 {
 }
 
 .tabs .active {
-  background: #ad4169;
-  color: #ffffff;
+  background: var(--red);
+  color: var(--cream);
 }
 
 footer {
@@ -212,11 +218,10 @@ footer {
 
 .jobs p {
   margin: 0;
-  color: #666666;
 }
 
 .jobs a {
-  color: #ad4169;
+  color: var(--maroon);
 }
 
 .tags {
@@ -229,8 +234,13 @@ footer {
 .tags span {
   padding: 2px 8px;
   border-radius: 6px;
-  background: #eef1f5;
+  background: var(--blue);
   font-size: 13px;
+}
+
+/* Keeps the card below the 320px wave. */
+.upload {
+  margin-top: 280px;
 }
 
 .upload form {
@@ -250,9 +260,9 @@ footer {
   min-height: 72px;
   margin-bottom: 24px;
   padding: 24px;
-  border: 2px solid #e58fb0;
   border-radius: 12px;
-  background: #fbdde7;
+  background: var(--red);
+  color: var(--cream);
 }
 
 .headline h2 {
@@ -312,7 +322,7 @@ footer {
   width: 94px;
   height: 94px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--cream);
   font-size: 20px;
   font-weight: 700;
 }
@@ -332,6 +342,7 @@ footer {
 .bubbles span {
   position: absolute;
   background: url('/bubble.webp') center / contain no-repeat;
+  filter: hue-rotate(228deg);
 }
 
 @media (max-width: 1500px) {
@@ -357,9 +368,9 @@ footer {
   padding: 16px 24px 0;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #6b6b6b #1d1d1d;
-  background: #1d1d1d;
-  color: #ffffff;
+  scrollbar-color: var(--blue) var(--navy);
+  background: var(--navy);
+  color: var(--cream);
 }
 
 .sidebar h1 {
@@ -369,10 +380,10 @@ footer {
 
 .sidebar button {
   padding: 6px 12px;
-  border: 1px solid #6b6b6b;
+  border: 1px solid var(--blue);
   border-radius: 999px;
   background: transparent;
-  color: #ffffff;
+  color: var(--cream);
   font: inherit;
   font-size: 14px;
   cursor: pointer;
@@ -390,7 +401,7 @@ footer {
 
 .sidebar legend {
   margin-bottom: 12px;
-  color: #f4a9c4;
+  color: var(--blue);
   font-size: 14px;
   text-transform: capitalize;
 }
@@ -399,17 +410,17 @@ footer {
   box-sizing: border-box;
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #6b6b6b;
+  border: 1px solid var(--blue);
   border-radius: 999px;
-  background: #2b2b2b;
-  color: #ffffff;
+  background: var(--navy);
+  color: var(--cream);
   color-scheme: dark;
   font: inherit;
   font-size: 14px;
 }
 
 .sidebar input::placeholder {
-  color: #b5b5b5;
+  color: var(--cream);
 }
 
 .options {
@@ -423,9 +434,9 @@ footer {
 }
 
 .sidebar button[aria-pressed='true'], .sidebar select.active {
-  border-color: #f4a9c4;
-  background: #f4a9c4;
-  color: #1d1d1d;
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--cream);
   font-weight: 700;
 }
 
@@ -435,11 +446,15 @@ footer {
   }
 
   .content {
-    background-size: 100% 200px;
+    background-size: 100% 150px;
   }
 
   main {
     padding-bottom: 24px;
+  }
+
+  .upload {
+    margin-top: 0;
   }
 
   footer {

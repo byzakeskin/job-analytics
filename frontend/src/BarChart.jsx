@@ -1,6 +1,7 @@
 import Plotly from 'plotly.js-basic-dist-min'
 import { useEffect, useRef } from 'react'
 
+import { COLORS } from './colors.js'
 import useApi from './useApi.js'
 
 const ROW_HEIGHT = 28
@@ -11,7 +12,9 @@ function getLayout(isVertical, rowCount) {
   const labels = { type: 'category', automargin: true, fixedrange: true }
   const layout = {
     bargap: 0.35,
-    font: { family: 'system-ui, sans-serif', size: 14, color: '#191919' },
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    font: { family: 'system-ui, sans-serif', size: 14, color: COLORS.text },
   }
 
   if (isVertical) {
@@ -33,7 +36,7 @@ function getLayout(isVertical, rowCount) {
   }
 }
 
-function BarChart({ title, url, toRows, format, isVertical = false, children }) {
+function BarChart({ title, url, toRows, format, isVertical = false, color = COLORS.red, children }) {
   const chartRef = useRef(null)
   const { data, error, isLoading } = useApi(url)
 
@@ -55,13 +58,13 @@ function BarChart({ title, url, toRows, format, isVertical = false, children }) 
       cliponaxis: false,
       hovertext: rows.map((row) => row.hover),
       hoverinfo: 'text',
-      marker: { color: '#e58fb0', cornerradius: 4 },
+      marker: { color, cornerradius: 4 },
     }
     Plotly.react(chartRef.current, [trace], getLayout(isVertical, rows.length), {
       displayModeBar: false,
       responsive: true,
     })
-  }, [data, toRows, format, isVertical])
+  }, [data, toRows, format, isVertical, color])
 
   const isEmpty = data && toRows(data).length === 0
 

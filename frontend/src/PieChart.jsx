@@ -1,13 +1,14 @@
 import Plotly from 'plotly.js-basic-dist-min'
 import { useEffect, useRef } from 'react'
 
+import { COLORS } from './colors.js'
 import useApi from './useApi.js'
 
-const COLORS = {
-  Junior: '#f9c9d9',
-  Mid: '#e58fb0',
-  Senior: '#1d1d1d',
-  Unknown: '#c9ccd1',
+const LEVEL_COLORS = {
+  Junior: COLORS.blue,
+  Mid: COLORS.red,
+  Senior: COLORS.navy,
+  Unknown: COLORS.cream,
 }
 
 function PieChart({ title, url, toRows }) {
@@ -32,15 +33,16 @@ function PieChart({ title, url, toRows }) {
       textinfo: 'label+percent',
       textposition: 'outside',
       marker: {
-        colors: rows.map((row) => COLORS[row.label]),
-        line: { color: '#ffffff', width: 2 },
+        colors: rows.map((row) => LEVEL_COLORS[row.label]),
+        line: { color: COLORS.navy, width: 1 },
       },
     }
     const layout = {
       height: 260,
       margin: { t: 40, r: 20, b: 40, l: 20 },
       showlegend: false,
-      font: { family: 'system-ui, sans-serif', size: 14, color: '#191919' },
+      paper_bgcolor: 'transparent',
+      font: { family: 'system-ui, sans-serif', size: 14, color: COLORS.text },
     }
     Plotly.react(chartRef.current, [trace], layout, {
       displayModeBar: false,
