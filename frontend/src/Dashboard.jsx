@@ -26,6 +26,7 @@ function Dashboard({ filters }) {
               url={`${chart.path}?${query}`}
               toRows={chart.toRows}
               format={chart.format}
+              isVertical={chart.type === 'column'}
             />
           )
         })}
