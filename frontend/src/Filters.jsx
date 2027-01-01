@@ -23,25 +23,20 @@ const FILTER_OPTIONS = {
 }
 
 function Filters({ filters, onChange }) {
-  return (
-    <div className="filters">
-      {Object.entries(FILTER_OPTIONS).map(([name, options]) => (
-        <label key={name}>
-          {name}
-          <select
-            value={filters[name]}
-            onChange={(event) => onChange({ ...filters, [name]: event.target.value })}
-          >
-            {options.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
+  return Object.entries(FILTER_OPTIONS).map(([name, options]) => (
+    <fieldset key={name}>
+      <legend>{name}</legend>
+      {options.map((option) => (
+        <button
+          key={option.value}
+          aria-pressed={filters[name] === option.value}
+          onClick={() => onChange({ ...filters, [name]: option.value })}
+        >
+          {option.label}
+        </button>
       ))}
-    </div>
-  )
+    </fieldset>
+  ))
 }
 
 export default Filters

@@ -10,7 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/dm-sans": "^6.0.2",
     "@fontsource/pacifico": "^6.0.2",
+    "@fontsource/quicksand": "^6.0.2",
     "plotly.js-basic-dist-min": "^4.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -1,8 +1,6 @@
-import { useState } from 'react'
 import AboutData from './AboutData.jsx'
 import BarChart from './BarChart.jsx'
 import { CHARTS } from './charts.js'
-import Filters from './Filters.jsx'
 import Findings from './Findings.jsx'
 import PieChart from './PieChart.jsx'
 import RelatedSkills from './RelatedSkills.jsx'
@@ -14,15 +12,12 @@ const DATASETS = {
   upload: { source: 'upload' },
 }
 
-function Dashboard() {
-  const [filters, setFilters] = useState({ dataset: 'linkedin', field: '', level: '' })
-
+function Dashboard({ filters }) {
   const { dataset, ...others } = filters
   const query = new URLSearchParams({ ...DATASETS[dataset], ...others })
 
   return (
     <>
-      <Filters filters={filters} onChange={setFilters} />
       <Findings query={query} />
       <SkillRings query={query} />
       <div className="charts">
