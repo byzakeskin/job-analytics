@@ -34,6 +34,12 @@ function App() {
           ))}
         </nav>
         {page === 'Dashboard' && <Filters filters={filters} onChange={setFilters} />}
+        <footer>
+          <b>Beyza Nur Keskin</b>
+          <span>İleri Programlama</span>
+          <span>Doç. Dr. Celal Onur Gökçe</span>
+          <span>Afyon Kocatepe Üniversitesi</span>
+        </footer>
       </aside>
       <main>
         <Page filters={filters} />
