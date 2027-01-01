@@ -15,6 +15,8 @@ app = Flask(__name__)
 
 def filtered_postings():
     filters = {name: request.args[name] for name in FILTERS if request.args.get(name)}
+    if request.args.get("is_open") == "true":
+        filters["is_open"] = True
     return load_postings(**filters)
 
 
