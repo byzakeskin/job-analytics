@@ -67,6 +67,19 @@ The database starts empty. Use one or more of these sources.
 uv run python -m backend.update
 ```
 
+On Windows, you can also update them automatically every day at 10:00:
+
+```shell
+powershell -ExecutionPolicy Bypass -File scripts/schedule_update.ps1
+```
+
+Add `-Time 18:30` to choose another time. The result of the last automatic update is in
+`data/update.log`. To stop the updates, run this command in PowerShell:
+
+```powershell
+Unregister-ScheduledTask -TaskName "JobAnalytics update"
+```
+
 **LinkedIn dataset.** Download `postings.csv` from
 [LinkedIn Job Postings](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings), save it as
 `data/raw/postings.csv` and run:
@@ -135,6 +148,7 @@ The first six endpoints accept these filters: `source`, `is_open`, `field`, `lev
 backend/      data collection, cleaning, skill extraction and analysis
 examples/     sample file for the upload page
 frontend/     React dashboard
+scripts/      daily update task for Windows
 main.py       Flask API
 ```
 
