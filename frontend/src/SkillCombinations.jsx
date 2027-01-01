@@ -42,7 +42,7 @@ function SkillMatrix({ skills, counts }) {
               {counts[row].map((count, column) => (
                 <td
                   key={skills[column]}
-                  style={{ background: `rgb(229 143 176 / ${10 + (count / max) * 90}%)` }}
+                  style={{ background: `rgb(102 155 188 / ${15 + (count / max) * 85}%)` }}
                 >
                   {count.toLocaleString('en-US')}
                 </td>
