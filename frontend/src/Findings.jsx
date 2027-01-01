@@ -23,6 +23,7 @@ function Findings({ query, filters }) {
         levels: levels.data,
         locations: locations.data,
         companies: companies.data,
+        filters,
       })
 
   return (

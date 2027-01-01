@@ -13,7 +13,13 @@ const PAGES = {
 
 function App() {
   const [page, setPage] = useState('Dashboard')
-  const [filters, setFilters] = useState({ dataset: 'linkedin', field: '', level: '' })
+  const [filters, setFilters] = useState({
+    dataset: 'linkedin',
+    field: '',
+    level: '',
+    city: '',
+    technology: '',
+  })
   const Page = PAGES[page]
 
   return (
