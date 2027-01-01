@@ -9,11 +9,23 @@ body {
 }
 
 main {
-  flex: 1;
-  min-width: 0;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 96px 24px 24px;
+  padding: 24px 24px 140px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 32px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 34px;
 }
 
 h1 {
@@ -86,10 +98,19 @@ h2 {
 }
 
 
+.glass {
+  border: 1px solid #ffffff;
+  background: rgb(253 228 237 / 55%);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgb(173 65 105 / 20%);
+}
+
 .tabs {
   display: flex;
-  gap: 8px;
-  margin-bottom: 24px;
+  gap: 4px;
+  margin-left: auto;
+  padding: 4px;
+  border-radius: 999px;
 }
 
 .tabs button, .upload button {
@@ -101,10 +122,29 @@ h2 {
   cursor: pointer;
 }
 
+.tabs button {
+  padding: 8px 14px;
+  white-space: nowrap;
+  border-color: transparent;
+  border-radius: 999px;
+  background: transparent;
+}
+
 .tabs .active {
-  border-color: #ad4169;
   background: #ad4169;
   color: #ffffff;
+}
+
+footer {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  pointer-events: none;
 }
 
 .jobs {
@@ -224,14 +264,17 @@ h2 {
 .layout {
   display: flex;
   min-height: 100vh;
-  background: url('/waves.svg') 270px 0 / calc(100% - 270px) 320px no-repeat;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  background: url('/waves.svg') 0 0 / 100% 320px no-repeat;
 }
 
 .sidebar {
   position: sticky;
   top: 0;
-  display: flex;
-  flex-direction: column;
   flex-shrink: 0;
   box-sizing: border-box;
   width: 270px;
@@ -244,25 +287,9 @@ h2 {
   color: #ffffff;
 }
 
-.sidebar footer {
-  position: sticky;
-  bottom: 0;
-  display: grid;
-  gap: 2px;
-  margin-top: auto;
-  padding: 12px 0;
-  background: #1d1d1d;
-  border-top: 1px solid #444444;
-  font-size: 13px;
-}
-
 .sidebar h1 {
-  margin-bottom: 16px;
+  margin-bottom: 32px;
   font-size: 34px;
-}
-
-.sidebar .tabs {
-  flex-direction: column;
 }
 
 .sidebar button {
@@ -274,16 +301,6 @@ h2 {
   font: inherit;
   font-size: 14px;
   cursor: pointer;
-}
-
-.sidebar .tabs button {
-  border-color: transparent;
-  border-radius: 8px;
-  text-align: left;
-}
-
-.sidebar .tabs .active {
-  background: #ad4169;
 }
 
 .sidebar fieldset {
@@ -340,11 +357,19 @@ h2 {
 @media (max-width: 800px) {
   .layout {
     display: block;
-    background: none;
+  }
+
+  .content {
+    background-size: 100% 200px;
   }
 
   main {
-    background: url('/waves.svg') 0 0 / 100% 200px no-repeat;
+    padding-bottom: 24px;
+  }
+
+  footer {
+    position: static;
+    margin: 0 24px 24px;
   }
 
   .sidebar {
