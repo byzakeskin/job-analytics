@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 function useApi(url) {
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
+  const [loadedUrl, setLoadedUrl] = useState(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -17,6 +18,7 @@ function useApi(url) {
       .then((result) => {
         setData(result)
         setError(null)
+        setLoadedUrl(url)
       })
       .catch((error) => {
         if (error.name !== 'AbortError') {
@@ -27,7 +29,7 @@ function useApi(url) {
     return () => controller.abort()
   }, [url])
 
-  return { data, error }
+    return { data, error, isLoading: loadedUrl !== url }
 }
 
 export default useApi

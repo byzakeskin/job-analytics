@@ -7,7 +7,7 @@ const ROW_HEIGHT = 28
 
 function BarChart({ title, url, toRows, format, children }) {
   const chartRef = useRef(null)
-  const { data, error } = useApi(url)
+    const { data, error, isLoading } = useApi(url)
 
   useEffect(() => {
     if (!data || !chartRef.current) {
@@ -50,7 +50,7 @@ function BarChart({ title, url, toRows, format, children }) {
   const isEmpty = data && toRows(data).length === 0
 
   return (
-    <section className="card">
+      <section className={isLoading ? 'card loading' : 'card'}>
       <h2>{title}</h2>
       {children}
       {error && <p>{error}</p>}
