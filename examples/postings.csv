@@ -1,0 +1,7 @@
+title,company,location,description,min_salary,max_salary,pay_period,currency
+Junior Frontend Developer,Acme Soft,"Istanbul, Turkey","Build web pages with React, JavaScript, HTML and CSS. Git is required.",,,,
+Senior Backend Engineer,Acme Soft,"Ankara, Turkey","Develop services with Python, Flask and PostgreSQL. Docker and AWS experience is a plus.",,,,
+Data Analyst,Blue Data,"Izmir, Turkey","Write SQL queries and prepare Power BI dashboards. Python is a plus.",,,,
+DevOps Engineer,Cloud Works,"New York, NY","Manage Kubernetes clusters, Docker images and Linux servers on AWS.",120000,150000,YEARLY,USD
+Mid Level Java Developer,Cloud Works,"Austin, TX","Develop REST API services with Java, Spring and MySQL.",100000,120000,YEARLY,USD
+Marketing Coordinator,Blue Data,"Istanbul, Turkey","Plan campaigns and manage social media accounts.",,,,

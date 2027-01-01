@@ -9,10 +9,12 @@ from backend.analysis import (
     related_skills,
 )
 from backend.jobs import search_jobs
+from backend.upload import save_upload
+
 FILTERS = ["source", "field", "level", "city", "state", "country", "company"]
 JOB_FILTERS = ["title", "location", "skill", "field", "level"]
 app = Flask(__name__)
-
+app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
 
 def filtered_postings():
     filters = {name: request.args[name] for name in FILTERS if request.args.get(name)}
@@ -61,3 +63,15 @@ def related():
 def jobs():
     filters = {name: request.args.get(name, "").strip() for name in JOB_FILTERS}
     return search_jobs(**filters)
+
+
+@app.route("/api/upload", methods=["POST"])
+def upload():
+    file = request.files.get("file")
+    if file is None:
+        return {"error": "No file selected."}, 400
+
+    try:
+        return save_upload(file)
+    except ValueError as error:
+        return {"error": str(error)}, 400
