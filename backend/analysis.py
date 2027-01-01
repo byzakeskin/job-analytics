@@ -88,6 +88,38 @@ def related_skills(postings, skill):
     related = rules[rules["given"] == skill]
     return related.sort_values("confidence", ascending=False, ignore_index=True)
 
+
+def skill_combinations(postings, size, limit=5):
+    skills = pd.read_sql(select(PostingSkill), engine)
+    skills = skills[skills["posting_id"].isin(postings["id"])]
+
+    counts = Counter()
+    for _, group in skills.groupby("posting_id")["skill"]:
+        counts.update(combinations(sorted(group), size))
+
+    return [
+        {
+            "skills": " + ".join(items),
+            "total": total,
+            "share": round(total / len(postings) * 100, 1),
+        }
+        for items, total in counts.most_common(limit)
+    ]
+
+
+def skill_matrix(postings, limit=6):
+    skills = pd.read_sql(select(PostingSkill), engine)
+    skills = skills[skills["posting_id"].isin(postings["id"])]
+
+    if skills.empty:
+        return {"skills": [], "counts": []}
+
+    top = skills["skill"].value_counts().index[:limit]
+    skills = skills[skills["skill"].isin(top)]
+    table = pd.crosstab(skills["posting_id"], skills["skill"]).reindex(columns=top)
+    return {"skills": list(top), "counts": table.T.dot(table).values.tolist()}
+
+
 def yearly_salary(postings):
     columns = ["min_salary", "med_salary", "max_salary"]
     salaries = postings[columns].astype(float)
