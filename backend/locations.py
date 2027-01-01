@@ -34,13 +34,21 @@ METRO_AREAS = {
 TURKISH_CITIES = [
     "Istanbul", "Ankara", "Izmir", "Kocaeli", "Bursa", "Antalya",
     "Eskisehir", "Konya", "Adana", "Gaziantep", "Kayseri", "Sakarya",
+    "Afyonkarahisar",
 ]
+
+# "IST" alone in a longer text is skipped because it can mean India Standard Time.
+ISTANBUL_SHORT = re.compile(r"\b(İST|İst)\b|\b(IST|Ist|ist)\.|^(IST|Ist|ist)$")
 
 TURKISH_LETTERS = str.maketrans("İıŞşĞğÜüÖöÇç", "IiSsGgUuOoCc")
 
 
 def parse_turkish_location(location):
+    if ISTANBUL_SHORT.search(location):
+        return "Istanbul", None, "Turkey"
+
     location = location.translate(TURKISH_LETTERS)
+    location = re.sub(r"\bafyon\b", "Afyonkarahisar", location, flags=re.IGNORECASE)
 
     for city in TURKISH_CITIES:
         if re.search(rf"\b{city}\b", location, re.IGNORECASE):
