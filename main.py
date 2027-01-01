@@ -8,9 +8,9 @@ from backend.analysis import (
     skill_demand,
     related_skills,
 )
-
+from backend.jobs import search_jobs
 FILTERS = ["source", "field", "level", "city", "state", "country", "company"]
-
+JOB_FILTERS = ["title", "location", "skill", "field", "level"]
 app = Flask(__name__)
 
 
@@ -55,3 +55,9 @@ def companies():
 def related():
     skill = request.args.get("skill", "")
     return json_response(related_skills(filtered_postings(), skill))
+
+
+@app.route("/api/jobs")
+def jobs():
+    filters = {name: request.args.get(name, "").strip() for name in JOB_FILTERS}
+    return search_jobs(**filters)
