@@ -6,6 +6,7 @@ from backend.analysis import (
     load_postings,
     location_summary,
     skill_demand,
+    related_skills,
 )
 
 FILTERS = ["source", "field", "level", "city", "state", "country", "company"]
@@ -48,3 +49,9 @@ def locations():
 @app.route("/api/companies")
 def companies():
     return json_response(company_summary(filtered_postings()))
+
+
+@app.route("/api/related-skills")
+def related():
+    skill = request.args.get("skill", "")
+    return json_response(related_skills(filtered_postings(), skill))
